@@ -1,0 +1,25 @@
+{
+  "shiftSessionCount": 120,
+  "shiftAllCompleted": true,
+  "receiptCount": 120,
+  "receiptCodesUnique": true,
+  "commandCount": 500,
+  "ledgerRows": 412,
+  "eventLogRows": 200,
+  "uiSessionRows": 120,
+  "uiCmdRows": 500,
+  "uiReceiptRows": 120,
+  "uiEventRows": 200,
+  "outcomes": {
+    "applied": 648,
+    "late_ignored": 1,
+    "idempotent": 1,
+    "rejected_items_remain": 1
+  },
+  "guardProbe": {
+    "lateOldOutcome": "late_ignored",
+    "duplicateOutcome": "idempotent",
+    "itemsRemainReleaseOutcome": "rejected_items_remain",
+    "probeCleanedCompleted": true
+  }
+}

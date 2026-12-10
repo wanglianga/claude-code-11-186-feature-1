@@ -1,0 +1,29 @@
+# 可选：在官方 Playwright 镜像中运行双 Chromium 120 次验收。
+# 用法：
+#   docker compose -f docker-compose.yml -f docker-compose.verify.yml build app
+#   docker compose -f docker-compose.yml -f docker-compose.verify.yml up -d db redis app
+#   docker compose -f docker-compose.yml -f docker-compose.verify.yml run --rm verify
+# 报告与截图写入宿主机 ./verification/。
+services:
+  verify:
+    image: mcr.microsoft.com/playwright:v1.49.1-noble
+    container_name: luggage-verify
+    working_dir: /work
+    volumes:
+      - ./:/work
+    environment:
+      BASE_URL: http://app:8080
+      ADMIN_TOKEN: luggage-local-admin
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      TZ: Asia/Shanghai
+    depends_on:
+      app:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        node -v
+        test -d node_modules/playwright || npm ci
+        node tests/acceptance.mjs
