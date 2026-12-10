@@ -7,6 +7,8 @@ import { createBroker } from './bus';
 import { WSHub } from './ws';
 import { CabinetSimulator } from './device';
 import { createApiRouter, type FaultState } from './routes';
+import { setLockEvidenceSink, setReleaseSink } from './domain';
+import { captureReviewEvidence, autoResolveReviews, ensureDataDir } from './review';
 
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -39,13 +41,22 @@ async function main() {
   const faults: FaultState = { profileQueryDown: false };
   const hub = new WSHub(broker);
 
+  // 柜格复核：关门荷重/两角照片取证目录与领域钩子
+  const dataDir = ensureDataDir(__dirname);
+  setLockEvidenceSink(async (p) => { await captureReviewEvidence(pool, broker, dataDir, p); });
+  setReleaseSink(async (p) => { await autoResolveReviews(pool, broker, p.sessionId, p.lockerId); });
+  console.log(`[boot] review evidence data dir: ${dataDir}`);
+
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
-  app.use('/api', createApiRouter({ broker, hub, sim, faults, adminToken: ADMIN_TOKEN }));
+  app.use('/api', createApiRouter({ broker, hub, sim, faults, adminToken: ADMIN_TOKEN, dataDir }));
 
   const server = http.createServer(app);
   hub.attach(server);
+
+  // 复核照片（含 hidden 传感层）静态目录
+  app.use('/review-data', express.static(dataDir, { maxAge: '5m', index: false }));
 
   const webDir = resolveWebDir();
   if (webDir) {

@@ -11,6 +11,9 @@ import {
   markRecovered, createVerification, resolveVerification, acquireDesk, releaseDesk,
   currentItems, reconcile,
 } from './domain';
+import {
+  reviewOverview, reviewDetail, decideReview, injectLatePhoto, recordPickup,
+} from './review';
 
 export interface FaultState { profileQueryDown: boolean }
 
@@ -20,6 +23,7 @@ export interface RouteDeps {
   sim: CabinetSimulator;
   faults: FaultState;
   adminToken: string;
+  dataDir: string;
 }
 
 type AsyncHandler = (req: Request, res: Response, next: NextFunction) => unknown | Promise<unknown>;
@@ -232,6 +236,14 @@ export function createApiRouter(deps: RouteDeps): Router {
     res.json({ request: verifyDTO(r.rows[0]) });
   }));
 
+  // ---------- 顾客触屏：复核留物后回原格补取 ----------
+  router.post('/touch/pickup', wrap(async (req, res) => {
+    const touchId = touchIdOf(req.body);
+    const code = String(req.body?.code ?? '');
+    const result = await recordPickup(pool, broker, { touchId, code });
+    res.status(201).json(result);
+  }));
+
   // ---------- 站员台：登录与资料查询 ----------
   router.post('/staff/login', wrap(async (req, res) => {
     const badge = String(req.body?.badge ?? '').trim().toUpperCase();
@@ -350,6 +362,61 @@ export function createApiRouter(deps: RouteDeps): Router {
     const eventLog = (await pool.query('SELECT * FROM device_event_log ORDER BY id DESC LIMIT 200')).rows;
     const ledger = (await pool.query('SELECT * FROM item_ledger ORDER BY id DESC LIMIT 500')).rows.map(ledgerDTO);
     res.json({ commands, receipts, eventLog, ledger });
+  }));
+
+  // ---------- 站员台：柜格复核（两角照片 + 关门荷重 + 门况） ----------
+  router.get('/staff/review/overview', wrap(async (req, res) => {
+    await staffAuth(req);
+    res.json(await reviewOverview(pool));
+  }));
+
+  router.get('/staff/review/lockers/:lockerId', wrap(async (req, res) => {
+    await staffAuth(req);
+    res.json(await reviewDetail(pool, req.params.lockerId));
+  }));
+
+  router.post('/staff/review/:id/decide', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const decision = req.body?.decision === 'empty' ? 'empty' : 'items_present';
+    const note = String(req.body?.note ?? '').slice(0, 200) || (
+      decision === 'items_present' ? '两角照片与本次关门荷重一致，确认格内留物' : '两角照片与荷重均显示空格，确认无留物'
+    );
+    const evidence = Array.isArray(req.body?.evidencePhotoIds)
+      ? req.body.evidencePhotoIds.map((x: unknown) => String(x)).filter(Boolean) : [];
+    const review = await decideReview(pool, broker, req.params.id, decision, staff.badge, note, evidence);
+    res.json({ review });
+  }));
+
+  router.post('/staff/review/lockers/:lockerId/inject-late', wrap(async (req, res) => {
+    await staffAuth(req);
+    res.status(201).json(await injectLatePhoto(pool, broker, deps.dataDir, req.params.lockerId));
+  }));
+
+  router.get('/staff/review/records', wrap(async (req, res) => {
+    await staffAuth(req);
+    const reviews = (await pool.query('SELECT * FROM locker_review ORDER BY created_at DESC LIMIT 200')).rows;
+    const weights = (await pool.query('SELECT * FROM weight_reading ORDER BY created_at DESC LIMIT 200')).rows;
+    const photos = (await pool.query('SELECT * FROM photo_capture ORDER BY created_at DESC LIMIT 400')).rows;
+    const pickups = (await pool.query('SELECT * FROM pickup_record ORDER BY created_at DESC LIMIT 200')).rows;
+    res.json({
+      reviews: reviews.map((r) => ({
+        id: r.id, lockerId: r.locker_id, sessionId: r.session_id, closeCommandId: r.close_command_id,
+        status: r.status, decision: r.decision, handledBy: r.handled_by, handledNote: r.handled_note,
+        createdAt: r.created_at, handledAt: r.handled_at,
+      })),
+      weights: weights.map((w) => ({
+        id: w.id, lockerId: w.locker_id, sessionId: w.session_id, commandId: w.command_id,
+        grams: w.grams, thresholdGrams: w.threshold_grams, loadPresent: w.load_present, createdAt: w.created_at,
+      })),
+      photos: photos.map((p) => ({
+        id: p.id, lockerId: p.locker_id, commandId: p.command_id, angle: p.angle, layer: p.layer,
+        doorState: p.door_state, pixels: p.pixels, isLate: p.is_late, sha256: p.sha256, createdAt: p.created_at,
+      })),
+      pickups: pickups.map((p) => ({
+        id: p.id, reviewId: p.review_id, sessionId: p.session_id, lockerId: p.locker_id,
+        receiptCode: p.receipt_code, itemSummary: p.item_summary, createdAt: p.created_at,
+      })),
+    });
   }));
 
   // ---------- 验收/模拟控制（管理令牌） ----------

@@ -7,3 +7,7 @@ npm-debug.log
 Dockerfile
 docker-compose*.yml
 .dockerignore
+
+# 运行期合成的复核照片与数据
+server/data/
+data/

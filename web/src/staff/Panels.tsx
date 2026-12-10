@@ -25,12 +25,13 @@ export function OverviewPanel({ lockers }: { lockers: Locker[] }) {
               data-testid="staff-locker-cell"
               data-locker-id={l.id}
               data-status={l.status}
+              data-hold={l.reviewHold ? 'true' : 'false'}
               data-selected={selected?.id === l.id}
               onClick={() => setSelected(l)}
             >
               <span className="mono">{l.id}</span>
               <span>{l.size} 号</span>
-              <span>{l.status === 'free' ? '空闲' : l.status === 'occupied' ? '占用' : '维护'}</span>
+              <span>{l.reviewHold ? '复核留物' : l.status === 'free' ? '空闲' : l.status === 'occupied' ? '占用' : '维护'}</span>
             </button>
           ))}
         </div>
@@ -40,7 +41,7 @@ export function OverviewPanel({ lockers }: { lockers: Locker[] }) {
         <div className="staff-card" data-testid="staff-locker-detail">
           <h3>柜格 {selected.id} 详情</h3>
           <div className="kv-grid">
-            <span className="k">状态</span><span className="v">{selected.status}</span>
+            <span className="k">状态</span><span className="v">{selected.status}{selected.reviewHold ? '（复核留物 hold）' : ''}</span>
             <span className="k">柜门 / 锁</span><span className="v">{selected.doorState} / {selected.lockState}</span>
             <span className="k">在格物品数</span><span className="v">{selected.itemCount}</span>
             <span className="k">关联办理单</span><span className="v mono">{selected.currentSessionId ?? '—'}</span>

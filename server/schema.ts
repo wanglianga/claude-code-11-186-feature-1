@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS locker (
   lock_state         TEXT NOT NULL DEFAULT 'locked' CHECK (lock_state IN ('locked','unlocked')),
   item_count         INTEGER NOT NULL DEFAULT 0 CHECK (item_count >= 0),
   current_session_id TEXT,
+  review_hold        BOOLEAN NOT NULL DEFAULT false, -- 柜格复核确认留物：下一位顾客不可选格，直到原顾客补取释放
   version            INTEGER NOT NULL DEFAULT 0,
   updated_at         TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -148,6 +149,75 @@ CREATE TABLE IF NOT EXISTS device_event_log (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_eventlog_cmd ON device_event_log(command_id);
+
+-- ---------- 柜格复核：荷重 / 两角照片 / 复核工单 ----------
+-- 每次关门（LOCK 指令确认）产生一条荷重读数；复核场景格同时产生两角 × 两层照片。
+CREATE TABLE IF NOT EXISTS weight_reading (
+  id              TEXT PRIMARY KEY,            -- wt_xxx
+  locker_id       TEXT NOT NULL REFERENCES locker(id),
+  session_id      TEXT NOT NULL REFERENCES session(id),
+  command_id      TEXT NOT NULL REFERENCES device_command(id), -- 对应那次关门指令
+  stage           TEXT NOT NULL,
+  grams           INTEGER NOT NULL,
+  threshold_grams INTEGER NOT NULL,
+  load_present    BOOLEAN NOT NULL,            -- grams > threshold
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_weight_locker ON weight_reading(locker_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_weight_command ON weight_reading(command_id);
+
+-- 柜内两角照片：每个关门事件 × 两个拍摄方位 × visible/hidden 两层（hidden 同样下发并计入像素预算）
+CREATE TABLE IF NOT EXISTS photo_capture (
+  id            TEXT PRIMARY KEY,              -- ph_xxx
+  locker_id     TEXT NOT NULL REFERENCES locker(id),
+  session_id    TEXT NOT NULL REFERENCES session(id),
+  command_id    TEXT NOT NULL REFERENCES device_command(id),
+  angle         TEXT NOT NULL CHECK (angle IN ('front_left','back_right')),
+  layer         TEXT NOT NULL CHECK (layer IN ('visible','hidden')),
+  door_state    TEXT NOT NULL CHECK (door_state IN ('open','closed')), -- 拍摄瞬间门况
+  width         INTEGER NOT NULL,
+  height        INTEGER NOT NULL,
+  pixels        INTEGER NOT NULL,
+  file_path     TEXT NOT NULL,
+  sha256        TEXT NOT NULL,
+  bytes         INTEGER NOT NULL,
+  is_late       BOOLEAN NOT NULL DEFAULT false, -- 晚到旧照片：不能替代当前关门证据
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_photo_locker ON photo_capture(locker_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_photo_command ON photo_capture(command_id);
+
+-- 复核工单：站员把“两角照片 + 那次关门荷重”对上后，才能确认留物/空格
+CREATE TABLE IF NOT EXISTS locker_review (
+  id                TEXT PRIMARY KEY,          -- rv_xxx
+  locker_id         TEXT NOT NULL REFERENCES locker(id),
+  session_id        TEXT NOT NULL REFERENCES session(id),
+  close_command_id  TEXT NOT NULL REFERENCES device_command(id), -- 被复核的那次关门
+  weight_id         TEXT NOT NULL REFERENCES weight_reading(id),
+  status            TEXT NOT NULL DEFAULT 'open'
+                    CHECK (status IN ('open','items_confirmed','empty_confirmed')),
+  decision          TEXT NOT NULL DEFAULT 'pending'
+                    CHECK (decision IN ('pending','items_present','empty')),
+  handled_by        TEXT,
+  handled_note      TEXT NOT NULL DEFAULT '',
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  handled_at        TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_review_status ON locker_review(status);
+CREATE INDEX IF NOT EXISTS idx_review_locker ON locker_review(locker_id);
+
+-- 未结案顾客回原格补取记录（凭原回执，格口处于复核留物 hold）
+CREATE TABLE IF NOT EXISTS pickup_record (
+  id          TEXT PRIMARY KEY,                -- pk_xxx
+  review_id   TEXT NOT NULL REFERENCES locker_review(id),
+  session_id  TEXT NOT NULL REFERENCES session(id),
+  locker_id   TEXT NOT NULL REFERENCES locker(id),
+  touch_id    TEXT NOT NULL,
+  receipt_code TEXT,
+  item_summary TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_pickup_session ON pickup_record(session_id);
 `;
 
 // 36 个柜格：A 区偏小件、B 区中件、C 区混合

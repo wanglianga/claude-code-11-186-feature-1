@@ -5,6 +5,7 @@ import { ToastHost, toast } from '../components/kit';
 import {
   OverviewPanel, PendingPanel, VerifyPanel, SessionsRecordsPanel, DeviceRecordsPanel, ProfilePanel, SimulatorPanel,
 } from './Panels';
+import { ReviewOverviewPanel, ReviewDetailPanel, ReviewRecordsPanel } from './ReviewPanel';
 
 const TOKEN_KEY = 'luggage-staff-token';
 const INFO_KEY = 'luggage-staff-info';
@@ -18,10 +19,12 @@ interface Overview {
   wsClients: number;
 }
 
-type Tab = 'overview' | 'pending' | 'verify' | 'sessions' | 'device' | 'profile' | 'sim';
+type Tab = 'overview' | 'review' | 'review-records' | 'pending' | 'verify' | 'sessions' | 'device' | 'profile' | 'sim';
 
 const TABS: Array<{ key: Tab; label: string; testid: string }> = [
   { key: 'overview', label: '柜格总览', testid: 'tab-overview' },
+  { key: 'review', label: '柜格复核', testid: 'tab-review' },
+  { key: 'review-records', label: '复核记录', testid: 'tab-review-records' },
   { key: 'pending', label: '设备待确认', testid: 'tab-pending' },
   { key: 'verify', label: '找回待核', testid: 'tab-verify' },
   { key: 'sessions', label: '办理记录', testid: 'tab-sessions' },
@@ -93,6 +96,7 @@ function StaffLogin({ onLogin }: { onLogin: (token: string, staff: StaffInfo) =>
 
 function StaffConsole({ token, staff, onLogout }: { token: string; staff: StaffInfo | null; onLogout: () => void }) {
   const [tab, setTab] = useState<Tab>('overview');
+  const [reviewLocker, setReviewLocker] = useState<string | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const wsOn = useWsConnected();
   const reloadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -153,6 +157,12 @@ function StaffConsole({ token, staff, onLogout }: { token: string; staff: StaffI
 
         <main className="staff-content" data-testid="staff-content">
           {tab === 'overview' && <OverviewPanel lockers={overview?.lockers ?? []} />}
+          {tab === 'review' && (
+            reviewLocker
+              ? <ReviewDetailPanel token={token} lockerId={reviewLocker} onBack={() => setReviewLocker(null)} />
+              : <ReviewOverviewPanel token={token} onOpen={(id) => setReviewLocker(id)} />
+          )}
+          {tab === 'review-records' && <ReviewRecordsPanel token={token} />}
           {tab === 'pending' && <PendingPanel token={token} pending={overview?.pendingCommands ?? []} onChanged={reload} />}
           {tab === 'verify' && <VerifyPanel token={token} onChanged={reload} />}
           {tab === 'sessions' && <SessionsRecordsPanel token={token} />}

@@ -40,7 +40,8 @@ export interface Locker {
   id: string; zone: string; size: 'S' | 'M' | 'L';
   status: 'free' | 'occupied' | 'maintenance';
   doorState: 'open' | 'closed'; lockState: 'locked' | 'unlocked';
-  itemCount: number; currentSessionId: string | null; version: number; updatedAt: string;
+  itemCount: number; currentSessionId: string | null; reviewHold?: boolean;
+  version: number; updatedAt: string;
 }
 export interface Session {
   id: string; seq: number; touchId: string; channel: string; lockerId: string;
@@ -81,4 +82,57 @@ export function fmtTime(iso: string | null | undefined): string {
   const d = new Date(iso);
   const p = (n: number) => String(n).padStart(2, '0');
   return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+// ---- 柜格复核 DTO ----
+// 单窗高清解码上限：单张 192 万像素，任何同时解码（含 hidden 传感层）累计 ≤240 万像素
+export const DECODED_PIXEL_LIMIT = 2_400_000;
+export const PHOTO_ANGLE_LABEL: Record<string, string> = {
+  front_left: '前左角', back_right: '后右角',
+};
+export const PHOTO_LAYER_LABEL: Record<string, string> = {
+  visible: '柜内实拍', hidden: '隐藏传感层',
+};
+
+export interface WeightReading {
+  id: string; lockerId: string; sessionId: string; commandId: string; stage: string;
+  grams: number; thresholdGrams: number; loadPresent: boolean; createdAt: string;
+}
+export interface PhotoCapture {
+  id: string; lockerId: string; sessionId: string; commandId: string;
+  angle: 'front_left' | 'back_right'; layer: 'visible' | 'hidden'; doorState: 'open' | 'closed';
+  width: number; height: number; pixels: number; url: string; sha256: string; bytes: number;
+  isLate: boolean; createdAt: string;
+}
+export interface LockerReview {
+  id: string; lockerId: string; sessionId: string; closeCommandId: string; weightId: string;
+  status: 'open' | 'items_confirmed' | 'empty_confirmed';
+  decision: 'pending' | 'items_present' | 'empty';
+  handledBy: string | null; handledNote: string; createdAt: string; handledAt: string | null;
+}
+export interface ReviewOverviewItem {
+  locker: Locker & { reviewHold: boolean };
+  scenario: { title: string; thinItem: string | null; items: { name: string; qty: number; gramsEach: number }[] } | null;
+  openTicket: LockerReview | null;
+  latestWeight: WeightReading | null;
+  openTicketCount: number;
+  session: { id: string; status: string; receiptCode: string | null; itemCount: number } | null;
+}
+export interface ReviewDetail {
+  review: LockerReview;
+  locker: Locker & { reviewHold: boolean };
+  weight: WeightReading;
+  closeCommand: { id: string; stage: string; kind: string; status: string; seq: number; confirmedAt: string | null; createdAt: string };
+  currentPhotos: PhotoCapture[];
+  latePhotos: PhotoCapture[];
+  doorMismatch: boolean;
+  session: { id: string; status: string; receiptCode: string | null; itemCount: number; createdAt: string };
+  ledger: { id: number; action: string; itemName: string; qty: number; qtyAfter: number; createdAt: string }[];
+  pickups: { id: string; itemSummary: string; receiptCode: string | null; createdAt: string }[];
+  thresholdGrams: number;
+}
+export interface PickupResult {
+  pickup: { id: string; reviewId: string; sessionId: string; lockerId: string; touchId: string; receiptCode: string | null; itemSummary: string; createdAt: string };
+  session: { id: string; lockerId: string; status: string; receiptCode: string | null; itemCount: number };
+  items: { name: string; qty: number }[];
 }

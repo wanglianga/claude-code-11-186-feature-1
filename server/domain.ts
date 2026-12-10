@@ -2,13 +2,24 @@ import { randomUUID, randomInt } from 'node:crypto';
 import type { Pool } from 'pg';
 import { withTx, todayStamp } from './db';
 import type { Broker } from './bus';
+import { reviewInvariants, reviewCounts } from './review';
+
+// 关门 LOCK 确认后的取证钩子（荷重/两角照片/复核工单），由 main.ts 注入，避免层间循环
+type LockEvidenceSink = (p: { command: any; session: any; locker: any }) => Promise<void> | void;
+let evidenceSink: LockEvidenceSink | null = null;
+export function setLockEvidenceSink(fn: LockEvidenceSink | null): void { evidenceSink = fn; }
+
+// 最终释放确认后：自动结清复核工单并解除 hold
+type ReleaseSink = (p: { sessionId: string; lockerId: string }) => Promise<void> | void;
+let releaseSink: ReleaseSink | null = null;
+export function setReleaseSink(fn: ReleaseSink | null): void { releaseSink = fn; }
 
 // ---------- DTO ----------
 export const lockerDTO = (r: any) => ({
   id: r.id, zone: r.zone, size: r.size, status: r.status,
   doorState: r.door_state, lockState: r.lock_state, itemCount: r.item_count,
-  currentSessionId: r.current_session_id ?? null, version: r.version,
-  updatedAt: r.updated_at,
+  currentSessionId: r.current_session_id ?? null, reviewHold: r.review_hold ?? false,
+  version: r.version, updatedAt: r.updated_at,
 });
 export const sessionDTO = (r: any) => ({
   id: r.id, seq: r.seq, touchId: r.touch_id, channel: r.channel, lockerId: r.locker_id,
@@ -177,10 +188,11 @@ export async function createDeposit(
       const lr = await client.query('SELECT * FROM locker WHERE id=$1 FOR UPDATE', [p.lockerId]);
       if (lr.rowCount === 0) throw httpError(404, 'LOCKER_NOT_FOUND', `柜格 ${p.lockerId} 不存在`);
       lockerRow = lr.rows[0];
+      if (lockerRow.review_hold) throw httpError(409, 'LOCKER_REVIEW_HOLD', `柜格 ${p.lockerId} 已复核确认留物，等待原顾客补取，暂不可选`);
       if (lockerRow.status !== 'free') throw httpError(409, 'LOCKER_NOT_FREE', `柜格 ${p.lockerId} 当前不可用`);
     } else {
       const lr = await client.query(
-        `SELECT * FROM locker WHERE status='free' ${p.size ? 'AND size=$1' : ''}
+        `SELECT * FROM locker WHERE status='free' AND COALESCE(review_hold,false)=false ${p.size ? 'AND size=$1' : ''}
          ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED`,
         p.size ? [p.size] : [],
       );
@@ -530,6 +542,17 @@ export async function applyDeviceEvent(pool: Pool, broker: Broker, evt: DeviceEv
     const session = (await client.query('SELECT * FROM session WHERE id=$1', [cmd.session_id])).rows[0];
     await client.query('COMMIT');
 
+    // 关门取证在事务提交后执行（含文件 IO）；失败不影响设备确认本身，只记录日志
+    if (cmd.kind === 'LOCK' && cmd.stage !== 'release_lock') {
+      try { await evidenceSink?.({ command: { ...cmd, status: 'confirmed' }, session, locker }); }
+      catch (err) { console.error('[review] lock evidence capture failed:', (err as Error).message); }
+    }
+    // 最终取空释放：结清该办理单的复核工单并解除留物 hold
+    if (cmd.stage === 'release_lock') {
+      try { await releaseSink?.({ sessionId: cmd.session_id, lockerId: cmd.locker_id }); }
+      catch (err) { console.error('[review] release sink failed:', (err as Error).message); }
+    }
+
     broker.publish({ type: 'command.confirmed', command: commandDTO({ ...cmd, status: 'confirmed', confirmed_at: new Date() }), locker: lockerDTO(locker) });
     broker.publish({ type: 'locker.updated', locker: lockerDTO(locker) });
     broker.publish({ type: 'session.updated', session: sessionDTO(session) });
@@ -600,6 +623,11 @@ export async function reconcile(pool: Pool) {
     }
   }
 
+  // 6) 柜格复核不变量（hold/工单/两角证据/荷重对应/补取）
+  const reviewErr = await reviewInvariants(pool);
+  errors.push(...reviewErr);
+  const review = await reviewCounts(pool);
+
   return {
     counts: {
       lockers: lockers.length,
@@ -616,6 +644,7 @@ export async function reconcile(pool: Pool) {
       pendingVerifications: verifies.filter((v) => v.status === 'pending').length,
       eventLogRows: eventLog.length,
       deskBound: desks.filter((d) => d.session_id).length,
+      ...review,
     },
     eventOutcomes: eventLog.reduce<Record<string, number>>((acc, e) => {
       acc[e.outcome] = (acc[e.outcome] ?? 0) + 1;

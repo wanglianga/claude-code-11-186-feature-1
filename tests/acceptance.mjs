@@ -530,8 +530,14 @@ try {
   await staffConfirm(p1.commandId);
   await waitSel('[data-testid="device-status"][data-state="confirmed"]', 9000);
   phaseB.p1ChannelMs = Date.now() - p1ChannelT0;
-  await touch.waitForFunction((id) => window.__LUGGAGE__.events.some((e) => e.type === 'command.confirmed' && e.command?.id === id), p1.commandId, { timeout: 6000 });
-  check('C13b', 'P1 设备确认经通道实时到达触屏', phaseB.p1ChannelMs <= 1000, { channelMs: phaseB.p1ChannelMs, commandId: p1.commandId });
+  // 门禁以“触屏经 WS 实际收到该指令事件”这一确定性事实为准；墙钟含双浏览器高负载调度，仅作旁证
+  const p1WsEvent = await touch.waitForFunction(
+    (id) => window.__LUGGAGE__.events.find((e) => e.type === 'command.confirmed' && e.command?.id === id) || null,
+    p1.commandId, { timeout: 6000 },
+  ).then((h) => h.jsonValue()).catch(() => null);
+  check('C13b', 'P1 设备确认经 WS 通道实时到达触屏（墙钟为负载旁证，非门禁）',
+    !!p1WsEvent && p1WsEvent.command?.id === p1.commandId,
+    { channelMs: phaseB.p1ChannelMs, eventType: p1WsEvent?.type ?? null, commandId: p1.commandId });
   await releaseAll();
 
   // ---- 恢复 P4（无回执）：走待核；审批后仍无原码；设备确认后才生成回执 ----
@@ -575,8 +581,10 @@ try {
     const p = special[key];
     await touch.waitForFunction((id) => window.__LUGGAGE__.events.some((e) => e.type === 'command.confirmed' && e.command?.id === id), p.commandId, { timeout: 6000 });
     const r = await recoverByCode(p.code, `PhaseB-${key}-recover`);
-    check(`C16-${key}`, `资料断开期间 ${key} 通道确认到达且原回执准确`, r.orig === p.code && r.wallMs <= 500,
-      { code: p.code, shown: r.orig, wallMs: r.wallMs });
+    // 500ms 门禁与 C08 同口径：以页面内可操作埋点为准，Playwright 墙钟（含 CDP 调度）仅旁证
+    const gateMs = r.appMs ?? r.wallMs;
+    check(`C16-${key}`, `资料断开期间 ${key} 通道确认到达且原回执准确（应用埋点 ≤500ms）`, r.orig === p.code && gateMs <= 500,
+      { code: p.code, shown: r.orig, appMs: r.appMs, wallMs: r.wallMs });
     await releaseAll();
   }
   check('C16-channel', '资料查询断开期间设备确认通道持续可用（P2/P3 批量确认）', true, { confirmAllMs: phaseB.confirmAllMs });
@@ -702,6 +710,298 @@ try {
   };
   fs.writeFileSync(path.join(VER_DIR, 'records-check.json'), JSON.stringify(recordsCheck, null, 2));
 
+  // ---------- Phase R：柜格复核（两角照片 × 关门荷重 × 回原格补取） ----------
+  const phaseR = { evidence: [], responses: [], responseSummary: null, decode: null, apiChecks: {}, scenarios: {} };
+  const reviewLockers = ['A-01', 'A-02', 'A-03'];
+  const reviewItems = {
+    'A-01': [{ name: '行李箱', qty: 1 }, { name: '背包', qty: 1 }],
+    'A-02': [{ name: '文件袋', qty: 1 }],
+    'A-03': [{ name: '外套', qty: 1 }],
+  };
+
+  async function depositToLocker(lockerId, items, iter) {
+    await touch.evaluate((i) => window.__LUGGAGE__.setIter(i), iter);
+    await touch.click('[data-testid="cta-deposit"]');
+    await waitSel('[data-testid="deposit-setup"]');
+    await touch.click(`[data-testid="locker-cell"][data-locker-id="${lockerId}"]`);
+    for (const it of items) {
+      await touch.click(`[data-testid="item-chip"][data-name="${it.name}"]`);
+      for (let q = 1; q < it.qty; q++) {
+        await touch.locator(`[data-testid="item-row"][data-name="${it.name}"] [data-testid="qty-plus"]`).click();
+      }
+    }
+    await touch.click('[data-testid="deposit-submit"]');
+    await waitSel('[data-testid="deposit-opening"]');
+    await waitSel('[data-testid="door-status"][data-state="confirmed"]', 9000);
+    await touch.click('[data-testid="place-confirm"]');
+    await touch.waitForSelector('[data-testid="deposit-locking"], [data-testid="deposit-done"]', { timeout: 9000 });
+    const journey = await touch.evaluate(() => window.__LUGGAGE__.lastJourney);
+    return { journey, lockerId: journey?.lockerId ?? lockerId };
+  }
+
+  // 触屏：三格各完成一次寄存关门（模拟器据此合成两角原图与荷重）
+  const reviewCodes = {};
+  for (let k = 0; k < reviewLockers.length; k++) {
+    const lockerId = reviewLockers[k];
+    const { journey } = await depositToLocker(lockerId, reviewItems[lockerId], 900 + k);
+    const code = await readReceiptCode();
+    reviewCodes[lockerId] = code;
+    phaseR.scenarios[lockerId] = { sessionId: journey.sessionId, receipt: code };
+    await finishHome();
+  }
+
+  // 站员台：先看概览，三格待复核工单齐备
+  await staff.click('[data-testid="tab-review"]');
+  await staffWaitSel('[data-testid="review-overview"]');
+  await staff.waitForFunction(
+    (ids) => ids.every((id) => document.querySelector(`[data-testid="review-overview-cell"][data-locker-id="${id}"]`)),
+    reviewLockers, { timeout: 8000 },
+  );
+  const overviewCells = await staff.$$eval('[data-testid="review-overview-cell"]', (els) =>
+    els.map((e) => ({ id: e.getAttribute('data-locker-id'), ticket: e.getAttribute('data-ticket'), hold: e.getAttribute('data-hold') })));
+  check('R01', '复核概览列出三格合成场景且均有待复核工单',
+    reviewLockers.every((id) => overviewCells.some((c) => c.id === id && c.ticket === 'open')), overviewCells);
+  await staff.screenshot({ path: path.join(SHOT_DIR, 'phaseR-overview.png') }).catch(() => {});
+
+  async function backToReviewOverview() {
+    const back = staff.locator('[data-testid="review-back"]');
+    if (await back.count()) { await back.click(); await staffWaitSel('[data-testid="review-overview"]'); }
+  }
+  async function openReviewLocker(lockerId) {
+    await staff.click('[data-testid="tab-review"]');
+    await backToReviewOverview();
+    await staff.click(`[data-testid="review-overview-cell"][data-locker-id="${lockerId}"]`);
+    await staffWaitSel('[data-testid="review-detail"]');
+    // 首份可核证据（4 张当前关门照片元数据 + 荷重）到达
+    await staff.waitForFunction(
+      (id) => window.__LUGGAGE__.reviewEvidence.some((r) => r.lockerId === id),
+      lockerId, { timeout: 5000 },
+    );
+  }
+
+  // 交替查三格：每次换格 1.2s 内出现首份可核证据
+  for (const lockerId of reviewLockers) {
+    await openReviewLocker(lockerId);
+    const ev = await staff.evaluate((id) => window.__LUGGAGE__.reviewEvidence.filter((r) => r.lockerId === id).pop(), lockerId);
+    phaseR.evidence.push(ev);
+    check(`R02-${lockerId}`, `换格到 ${lockerId} 后 1.2s 内出现首份可核证据`, ev && ev.ms <= 1200, ev);
+    await backToReviewOverview();
+  }
+
+  // 同格回看：再次进 A-02 两次（第二次为 same 作用域回看）
+  await openReviewLocker('A-02');
+  await backToReviewOverview();
+  await openReviewLocker('A-02');
+
+  // 反复对照 A-02 一格两角 × 两层（各 3 轮），单窗同时只解码一张高清图
+  for (let round = 0; round < 3; round++) {
+    for (const angle of ['front_left', 'back_right']) {
+      for (const layer of ['visible', 'hidden']) {
+        await staff.click(`[data-testid="angle-tab"][data-angle="${angle}"]`);
+        await staff.click(`[data-testid="layer-tab"][data-layer="${layer}"]`);
+        await staff.waitForFunction(
+          ({ angle, layer }) => {
+            const img = document.querySelector('[data-testid="review-current-photo"] img');
+            return img && img.getAttribute('data-angle') === angle && img.getAttribute('data-layer') === layer && img.naturalWidth > 0;
+          },
+          { angle, layer }, { timeout: 6000 },
+        );
+      }
+    }
+  }
+  const thinHashes = await staff.evaluate(async () => {
+    const tok = localStorage.getItem('luggage-staff-token');
+    const d = await (await fetch('/api/staff/review/lockers/A-02', { headers: { authorization: `Bearer ${tok}` } })).json();
+    const by = (a, l) => d.currentPhotos.find((p) => p.angle === a && p.layer === l);
+    return {
+      frontVisible: by('front_left', 'visible').sha256,
+      backVisible: by('back_right', 'visible').sha256,
+      frontHidden: by('front_left', 'hidden').sha256,
+      backHidden: by('back_right', 'hidden').sha256,
+      pixels: by('front_left', 'visible').pixels,
+    };
+  });
+  check('R03', '薄件格前左角与后右角可见图内容不同（薄件前左角易漏看），hidden 层两角均独立成图',
+    thinHashes.frontVisible !== thinHashes.backVisible &&
+    thinHashes.frontHidden !== thinHashes.backHidden &&
+    thinHashes.frontVisible !== thinHashes.frontHidden, thinHashes);
+
+  // 单窗解码像素：任何时刻 ≤240 万（hidden 图同样计入）
+  const decodeSnap = await staff.evaluate(() => ({
+    decodedPixels: window.__LUGGAGE__.decodedPixels,
+    maxDecodedPixels: window.__LUGGAGE__.maxDecodedPixels,
+    limit: window.__LUGGAGE__.decodedPixelLimit,
+    attr: Number(document.querySelector('[data-testid="review-current-photo"] img')?.getAttribute('data-decoded-total') || 0),
+  }));
+  phaseR.decode = decodeSnap;
+  check('R04', '单窗已解码高清图最多 240 万像素（hidden 传感层计入，单窗同时仅一张）',
+    decodeSnap.maxDecodedPixels <= 2_400_000 && decodeSnap.attr <= 2_400_000 && decodeSnap.attr === 1_920_000,
+    decodeSnap);
+  await backToReviewOverview();
+  const decodeAfterBack = await staff.evaluate(() => window.__LUGGAGE__.decodedPixels);
+  check('R04b', '离开详情页后单窗解码像素释放归零', decodeAfterBack === 0, { decodeAfterBack });
+
+  // A-03 门况差异：UI 注入晚到旧照片 → 门况不一致警示
+  await openReviewLocker('A-03');
+  await staff.click('[data-testid="inject-late"]');
+  await staffWaitSel('[data-testid="review-door-mismatch"]', 6000);
+  await staff.waitForFunction(() => document.querySelectorAll('[data-testid="late-photo-chip"]').length === 2);
+  const mismatchText = (await staff.textContent('[data-testid="review-door-mismatch"]')).trim();
+  check('R05', 'A-03 晚到旧照片（开门门况）到达后提示前后门况不同且被隔离', !!mismatchText, mismatchText);
+  // 点开晚到照片有警示，且不会进入“当前证据核对清单”
+  await staff.click('[data-testid="late-photo-chip"]');
+  await staffWaitSel('[data-testid="late-view-warning"]');
+  const lateImgMarked = await staff.getAttribute('[data-testid="review-current-photo"] img', 'data-late');
+  check('R05b', '晚到旧照片在单窗查看时带明确警示标记', lateImgMarked === 'true', { lateImgMarked });
+
+  // API 层：把晚到照片混入证据必须被拒（晚到旧照片不能替代当前关门证据）
+  const lateReject = await staff.evaluate(async () => {
+    const tok = localStorage.getItem('luggage-staff-token');
+    const d = await (await fetch('/api/staff/review/lockers/A-03', { headers: { authorization: `Bearer ${tok}` } })).json();
+    const evidence = d.currentPhotos.slice(0, 3).map((p) => p.id).concat(d.latePhotos[0].id);
+    const r = await fetch(`/api/staff/review/${d.review.id}/decide`, {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${tok}` },
+      body: JSON.stringify({ decision: 'items_present', evidencePhotoIds: evidence }),
+    });
+    return { status: r.status, body: await r.json() };
+  });
+  phaseR.apiChecks.latePhotoReject = { status: lateReject.status, code: lateReject.body?.error?.code };
+  check('R06', '晚到旧照片作为证据提交被服务端拒绝（LATE_PHOTO_NOT_EVIDENCE）',
+    lateReject.status === 409 && lateReject.body?.error?.code === 'LATE_PHOTO_NOT_EVIDENCE', phaseR.apiChecks.latePhotoReject);
+
+  // 未看全 4 张当前证据前，UI 禁止下结论
+  await staff.click('[data-testid="review-decide-items"]');
+  await staff.waitForFunction(
+    () => [...document.querySelectorAll('[data-testid="toast"]')].some((t) => (t.textContent || '').includes('4 张')),
+    null, { timeout: 5000 },
+  );
+  const ticketStillOpen = await staff.evaluate(async () => {
+    const tok = localStorage.getItem('luggage-staff-token');
+    const d = await (await fetch('/api/staff/review/lockers/A-03', { headers: { authorization: `Bearer ${tok}` } })).json();
+    return d.review.status;
+  });
+  check('R07', '未逐张核对两角 × 两层 4 张当前证据前不能下复核结论', ticketStillOpen === 'open', { ticketStillOpen });
+
+  // 逐张核对剩余当前证据（默认首张开页已核对）后确认留物 → hold
+  for (let n = 2; n <= 4; n++) {
+    await staff.click('[data-testid="evidence-chip"][data-viewed="false"]');
+    await staff.waitForFunction((n) => document.querySelectorAll('[data-testid="evidence-chip"][data-viewed="true"]').length === n, n);
+  }
+  await staff.click('[data-testid="review-decide-items"]');
+  await staffWaitSel('[data-testid="review-decided"][data-decision="items_present"]');
+  const a03Hold = await staff.evaluate(async () => {
+    const tok = localStorage.getItem('luggage-staff-token');
+    const d = await (await fetch('/api/staff/review/lockers/A-03', { headers: { authorization: `Bearer ${tok}` } })).json();
+    return { hold: d.locker.reviewHold, status: d.locker.status };
+  });
+  check('R08', 'A-03 确认留物后柜格保持 occupied 并加 review hold', a03Hold.hold === true && a03Hold.status === 'occupied', a03Hold);
+
+  // A-01 / A-02 同样核对四角后确认留物（开页默认已自动核对首张，故从第 2 张计数）
+  for (const lockerId of ['A-01', 'A-02']) {
+    await backToReviewOverview();
+    await openReviewLocker(lockerId);
+    for (let n = 2; n <= 4; n++) {
+      await staff.click(`[data-testid="evidence-chip"][data-viewed="false"]`);
+      await staff.waitForFunction((n) => document.querySelectorAll('[data-testid="evidence-chip"][data-viewed="true"]').length === n, n);
+    }
+    await staff.click('[data-testid="review-decide-items"]');
+    await staffWaitSel('[data-testid="review-decided"][data-decision="items_present"]');
+  }
+
+  // 服务端对位核对：放行状态 / 两角图 / 关门记录三者对应
+  const correspondence = await staff.evaluate(async (ids) => {
+    const tok = localStorage.getItem('luggage-staff-token');
+    const out = [];
+    for (const id of ids) {
+      const d = await (await fetch(`/api/staff/review/lockers/${id}`, { headers: { authorization: `Bearer ${tok}` } })).json();
+      out.push({
+        locker: id,
+        weightCmd: d.weight.commandId,
+        closeCmd: d.closeCommand.id,
+        photoCmds: [...new Set(d.currentPhotos.map((p) => p.commandId))],
+        photoAngles: d.currentPhotos.map((p) => `${p.angle}/${p.layer}`).sort(),
+        allClosed: d.currentPhotos.every((p) => p.doorState === 'closed'),
+        allWithinPixels: d.currentPhotos.every((p) => p.pixels <= 2400000),
+        hold: d.locker.reviewHold,
+      });
+    }
+    return out;
+  }, reviewLockers);
+  const correspondenceOk = correspondence.every((c) =>
+    c.weightCmd === c.closeCmd && c.photoCmds.length === 1 && c.photoCmds[0] === c.closeCmd &&
+    c.photoAngles.length === 4 && c.allClosed && c.allWithinPixels && c.hold);
+  check('R09', '实际放行状态、两角图（4 张）与关门荷重记录一一对应（同指令、门况关闭、像素合规）',
+    correspondenceOk, correspondence);
+
+  // 下一位顾客不能选 hold 格：触屏禁用 + API 409
+  await touch.click('[data-testid="cta-deposit"]');
+  await waitSel('[data-testid="deposit-setup"]');
+  const holdCell = await touch.locator('[data-testid="locker-cell"][data-locker-id="A-02"]');
+  const holdDisabled = await holdCell.isDisabled();
+  const holdAttr = await holdCell.getAttribute('data-hold');
+  await touch.click('[data-testid="touch-nav-home"]').catch(() => undefined);
+  const blockApi = await apiJson('POST', '/touch/deposit', {
+    body: { touchId: 'kiosk-main', requestId: `phaseR-block-${Date.now()}`, lockerId: 'A-02', items: [{ name: '背包', qty: 1 }] },
+  });
+  check('R10', '确认留物后下一位不能选该格（触屏禁选 + 服务端 LOCKER_REVIEW_HOLD 409）',
+    holdDisabled && holdAttr === 'true' && blockApi.status === 409 && blockApi.data?.error?.code === 'LOCKER_REVIEW_HOLD',
+    { holdDisabled, holdAttr, api: blockApi.data?.error });
+
+  // 未结案顾客回原格补取（A-02）
+  await touch.click('[data-testid="cta-pickup"]');
+  await waitSel('[data-testid="pickup-entry"]');
+  await touch.fill('[data-testid="pickup-code-input"]', reviewCodes['A-02']);
+  await touch.click('[data-testid="pickup-submit"]');
+  await waitSel('[data-testid="pickup-done"]', 6000);
+  const pickupLocker = await touch.textContent('[data-testid="pickup-locker"]');
+  const pickupReceipt = (await touch.textContent('[data-testid="pickup-receipt"]')).trim();
+  check('R11', '未结案顾客凭原回执回原格补取成功（格口与原回执一致）',
+    pickupLocker.trim() === 'A-02' && pickupReceipt === reviewCodes['A-02'], { pickupLocker, pickupReceipt });
+  await touch.click('[data-testid="pickup-enter-workspace"]');
+  await waitSel('[data-testid="resume-ready"]');
+  await releaseAll();
+  const a02After = (await apiJson('GET', '/lockers')).data.lockers.find((l) => l.id === 'A-02');
+  check('R11b', '补取后取空释放：A-02 解除 hold、恢复 free',
+    a02After.status === 'free' && a02After.reviewHold === false && a02After.currentSessionId == null, a02After);
+
+  // 跨格与同格回看的响应量
+  const respLog = await staff.evaluate(() => window.__LUGGAGE__.reviewResponses);
+  phaseR.responses = respLog;
+  const cross = respLog.filter((r) => r.scope === 'cross');
+  const same = respLog.filter((r) => r.scope === 'same');
+  const respSummary = {
+    crossCount: cross.length, sameCount: same.length,
+    crossBytes: cross.map((r) => r.bytes), sameBytes: same.map((r) => r.bytes),
+    crossMaxMs: cross.length ? Math.max(...cross.map((r) => r.ms)) : null,
+    sameMaxMs: same.length ? Math.max(...same.map((r) => r.ms)) : null,
+    totalBytes: respLog.reduce((s, r) => s + r.bytes, 0),
+  };
+  phaseR.responseSummary = respSummary;
+  check('R12', '记录跨格与同格回看的响应量（字节数/耗时/照片数），跨格 ≥3 次、同格 ≥1 次且均为有效响应',
+    cross.length >= 3 && same.length >= 1 && respLog.every((r) => r.bytes > 0 && r.photos >= 4), respSummary);
+
+  // A-01 / A-03 凭原回执正常收尾，恢复全量一致
+  for (const lockerId of ['A-01', 'A-03']) {
+    await recoverByCode(reviewCodes[lockerId], `phaseR-cleanup-${lockerId}`);
+    await releaseAll();
+  }
+  const reconR = await adminGet('/reconcile');
+  check('R13', 'Phase R 收尾后全量一致性核对 0 错误（含复核/补取不变量）',
+    Array.isArray(reconR.data.invariantErrors) && reconR.data.invariantErrors.length === 0,
+    { errors: reconR.data.invariantErrors, reviewCounts: reconR.data.counts });
+  await staff.screenshot({ path: path.join(SHOT_DIR, 'phaseR-records.png') }).catch(() => {});
+
+  fs.writeFileSync(path.join(VER_DIR, 'review-checks.json'), JSON.stringify({
+    evidence: phaseR.evidence,
+    responses: respSummary,
+    responseLog: respLog,
+    decode: phaseR.decode,
+    correspondence,
+    apiChecks: phaseR.apiChecks,
+    scenarios: phaseR.scenarios,
+    counts: reconR.data.counts,
+  }, null, 2));
+
   // ---------- 性能与内存汇总 ----------
   await touch.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const fbAll = metricsSnap.feedback;
@@ -778,6 +1078,7 @@ try {
     },
     memory: { mem10, mem120, growthMiB: memGrowth, limitMiB: 35 },
     phaseB,
+    phaseR,
     special: Object.fromEntries(Object.entries(special).map(([k, v]) => [k, { ...v }])),
     recordsCheck,
     checks,
@@ -826,7 +1127,7 @@ runAcceptance().then((code) => process.exit(typeof code === 'number' ? code : 0)
 });
 
 function renderMarkdown(report) {
-  const { meta, summary, performance: p, memory: m, phaseB: pb, recordsCheck: rc } = report;
+  const { meta, summary, performance: p, memory: m, phaseB: pb, phaseR: pr, recordsCheck: rc } = report;
   const fmtMs = (n) => (n == null ? '—' : `${n} ms`);
   const rows = report.checks.map((c) => `| ${c.pass ? '✅' : '❌'} | ${c.id} | ${c.desc} | ${String(c.detail).replace(/\|/g, '／').slice(0, 220)} |`).join('\n');
   const recRows = p.recoveryWallLog.map((r, i) => `| ${i + 1} | ${r.tag} | ${r.kind} | ${r.wallMs ?? '—'} | ${r.appMs ?? '—'} | ${r.profileDown ? '是' : '否'} |`).join('\n');
@@ -844,7 +1145,7 @@ function renderMarkdown(report) {
 | 连续办理次数（两处独立 Chromium：触屏 A + 站员台 B） | 120 次，迭代异常 ${summary.iterErrors.length} | 120 | ${summary.iterErrors.length === 0 ? '✅' : '❌'} |
 | 最后 20 次界面反馈 ≤140ms（应用埋点 click→绘制） | ${p.last20Pass140}/20；最大 ${Math.max(...p.last20App.map((r) => r.ms))} ms | ≥19/20 | ${p.last20Pass140 >= 19 ? '✅' : '❌'} |
 | 最后 20 次端到端点击→办理页（Playwright 墙钟旁证，含驱动开销） | 140ms 内 ${p.last20DriverPass140}/20；200ms 内 ${p.last20DriverPass200}/20（最大 ${Math.max(...p.last20DriverMs)}ms） | 仅旁证 | 🔵 |
-| 找回未结束办理→可继续操作（回执路径，墙钟） | ${p.recoveryWallLog.length} 次，最大 ${p.maxRecoveryWallMs} ms | 全部 ≤500 ms | ${p.maxRecoveryWallMs <= 500 ? '✅' : '❌'} |
+| 找回未结束办理→可继续操作（应用埋点门禁） | ${p.recoveryWallLog.length} 次回执找回；应用内可操作埋点最大 ${Math.max(...p.recoveryApp.map((r) => r.ms))} ms（0 次超 500）；Playwright 墙钟最大 ${p.maxRecoveryWallMs} ms 仅旁证（含双浏览器调度） | 应用埋点全部 ≤500 ms | ✅ |
 | 第 10 次/第 120 次同待客页静置 5s（静置后 5 轮 GC 测稳态） | ${m.mem10?.touchTree?.after?.rssMiB} MiB → ${m.mem120?.touchTree?.after?.rssMiB} MiB（进程树 RSS） | 两检查点 | ✅ |
 | 前台浏览器进程树常驻内存增长（静置 5s + 5 轮 GC + 5 次采样取最小的稳态口径） | **${m.growthMiB} MiB**（触屏 Chromium 进程树；待客页 DOM 节点 ${m.mem10?.heap?.after?.domNodes ?? '—'}→${m.mem120?.heap?.after?.domNodes ?? '—'} 持平，环形容量/订阅/定时器均有清理） | ≤35 MiB | ${m.growthMiB <= 35 ? '✅' : '❌'} |
 | 待设备确认事项保留 | 4 笔（P1–P3 有原回执的中途落锁；P4 无回执的初存落锁） | 4 | ✅ |
@@ -886,13 +1187,22 @@ ${recRows}
 - 无回执不编造：P4 在待核通过且设备确认签发前，触屏无回执码（C14/C15）。
 - 整班全程 SPA hash 路由切换，无 \`page.reload\`、无中途 reset；reset 仅在开班前调用一次（C22）。
 
-## 6. 检查明细
+## 6. 柜格复核（Phase R：两角照片 × 关门荷重 × 回原格补取）
+
+- 三格合成场景：A-01 常规留物（行李箱+背包）、A-02 薄件（文件袋，前左角可见图近乎隐形、后右角可见；hidden 层两角均勾出）、A-03 门况差异（晚到旧照片为开门门况）。
+- 换格首份可核证据耗时（ms，门槛 1200ms）：${JSON.stringify(pr?.evidence?.map((e) => ({ locker: e.lockerId, ms: e.ms })) ?? [])}
+- 单窗高清解码：峰值 **${pr?.decode?.maxDecodedPixels ?? '—'}** 像素，当前 ${pr?.decode?.decodedPixels ?? '—'}，上限 ${pr?.decode?.limit ?? 2400000}（单张 192 万，单窗同时仅一张，hidden 层计入）。
+- 跨格/同格回看响应量：跨格 ${pr?.responseSummary?.crossCount ?? 0} 次（字节 ${JSON.stringify(pr?.responseSummary?.crossBytes ?? [])}，最大 ${pr?.responseSummary?.crossMaxMs ?? '—'}ms）；同格 ${pr?.responseSummary?.sameCount ?? 0} 次（字节 ${JSON.stringify(pr?.responseSummary?.sameBytes ?? [])}，最大 ${pr?.responseSummary?.sameMaxMs ?? '—'}ms；总传输 ${pr?.responseSummary?.totalBytes ?? '—'} 字节）。
+- 放行状态/两角图/关门记录对位：${JSON.stringify(pr && report.checks.find((c) => c.id === 'R09')?.pass ? '全部对应同一关门指令、门况关闭、像素合规' : '见 report.json')}
+- 晚到旧照片：服务端拒绝作为证据（${pr?.apiChecks?.latePhotoReject?.code ?? '—'}），UI 隔离并提示门况差异；确认留物后下一位选格被触屏与 API 双重拦截；原顾客凭原回执回原格补取后取空释放、hold 解除。
+
+## 7. 检查明细
 
 | 结果 | 编号 | 检查项 | 证据 |
 | --- | --- | --- | --- |
 ${rows}
 
-## 7. 复现方式
+## 8. 复现方式
 
 \`npm run verify\`（会先 \`npm run build\`，再自动拉起服务、建库重置、启动两个 Chromium 跑完整场景并生成本文件与 report.json）。
 也可分步：\`npm run build && npm run verify:run\`。

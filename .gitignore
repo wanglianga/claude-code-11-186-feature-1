@@ -93,3 +93,7 @@ temp/
 *recording*.webm
 *recording*.mp4
 *trace*.jsonl
+
+# 柜格复核运行期合成照片（容器内重新生成）
+server/data/
+data/

@@ -54,6 +54,12 @@ export default function TouchHome() {
         </button>
       </div>
 
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 22 }}>
+        <button className="btn btn-ghost btn-lg" data-testid="cta-pickup" onClick={() => navigate('/pickup')}>
+          🧾 回原格补取（站员复核确认留物后）
+        </button>
+      </div>
+
       <p className="home-foot">服务时间 07:00–23:00 · 柜机模拟通道实时在线 · 如遇开门后未收到回执，请直接使用「取回 / 续办」</p>
     </section>
   );

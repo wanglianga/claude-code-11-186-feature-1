@@ -8,6 +8,7 @@ import TouchHome from './TouchHome';
 import DepositFlow from './DepositFlow';
 import ResumeEntry from './ResumeEntry';
 import Workspace from './Workspace';
+import PickupFlow from './PickupFlow';
 
 export default function TouchApp({ routePath }: { routePath?: string }) {
   const route = useRoute();
@@ -47,8 +48,9 @@ export default function TouchApp({ routePath }: { routePath?: string }) {
         {path === '/' && <TouchHome />}
         {path === '/deposit' && <DepositFlow />}
         {path === '/resume' && <ResumeEntry />}
+        {path === '/pickup' && <PickupFlow />}
         {isWorkspace && <Workspace key={sessionId} sessionId={sessionId} recover={query.recover ?? ''} />}
-        {path !== '/' && path !== '/deposit' && path !== '/resume' && !isWorkspace && (
+        {path !== '/' && path !== '/deposit' && path !== '/resume' && path !== '/pickup' && !isWorkspace && (
           <div className="card center">
             <p>页面不存在：{path}</p>
             <button className="btn btn-primary" onClick={() => navigate('/')}>返回待客页</button>

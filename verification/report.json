@@ -1,20 +1,20 @@
 {
   "meta": {
     "task": "luggage-station-acceptance",
-    "startedAt": "2026-12-10T01:34:33.967Z",
-    "finishedAt": "2026-12-10T01:40:11.214Z",
-    "durationMs": 337247,
+    "startedAt": "2026-12-10T03:21:20.914Z",
+    "finishedAt": "2026-12-10T03:28:57.912Z",
+    "durationMs": 456998,
     "baseUrl": "http://127.0.0.1:8080",
     "node": "v22.14.0",
     "playwright": "1.49.1",
     "chromium": "131.0.6778.33",
     "headed": false,
     "spawnedServer": true,
-    "shiftMs": 312531
+    "shiftMs": 405054
   },
   "summary": {
-    "totalChecks": 111,
-    "passed": 111,
+    "totalChecks": 129,
+    "passed": 129,
     "failed": 0,
     "allPass": true,
     "iterations": 120,
@@ -25,99 +25,99 @@
     "feedbackPrimaryAll": [
       {
         "iter": 1,
-        "ms": 7.6
+        "ms": 15.2
       },
       {
         "iter": 2,
-        "ms": 9.4
+        "ms": 14
       },
       {
         "iter": 3,
-        "ms": 10
+        "ms": 15.4
       },
       {
         "iter": 4,
-        "ms": 8.1
+        "ms": 18.3
       },
       {
         "iter": 5,
-        "ms": 8.7
+        "ms": 5.4
       },
       {
         "iter": 6,
-        "ms": 8.6
+        "ms": 8.1
       },
       {
         "iter": 7,
-        "ms": 9.1
+        "ms": 5.4
       },
       {
         "iter": 8,
-        "ms": 8.7
+        "ms": 10.4
       },
       {
         "iter": 9,
-        "ms": 6.5
+        "ms": 4.9
       },
       {
         "iter": 10,
-        "ms": 8.7
+        "ms": 5.3
       },
       {
         "iter": 11,
-        "ms": 6.9
-      },
-      {
-        "iter": 12,
-        "ms": 5.8
-      },
-      {
-        "iter": 13,
-        "ms": 9.1
-      },
-      {
-        "iter": 14,
-        "ms": 5.8
-      },
-      {
-        "iter": 15,
-        "ms": 9.8
-      },
-      {
-        "iter": 16,
-        "ms": 9.1
-      },
-      {
-        "iter": 17,
         "ms": 6.5
       },
       {
+        "iter": 12,
+        "ms": 4.2
+      },
+      {
+        "iter": 13,
+        "ms": 10.4
+      },
+      {
+        "iter": 14,
+        "ms": 18.9
+      },
+      {
+        "iter": 15,
+        "ms": 14
+      },
+      {
+        "iter": 16,
+        "ms": 10.6
+      },
+      {
+        "iter": 17,
+        "ms": 7
+      },
+      {
         "iter": 18,
-        "ms": 14.1
+        "ms": 11.4
       },
       {
         "iter": 19,
-        "ms": 9.5
+        "ms": 8.8
       },
       {
         "iter": 20,
-        "ms": 7.3
+        "ms": 8.9
       },
       {
         "iter": 21,
-        "ms": 7.2
+        "ms": 11
       },
       {
         "iter": 22,
-        "ms": 93.6
+        "ms": 10.8
       },
       {
         "iter": 23,
-        "ms": 8.5
+        "ms": 10.6
       },
       {
         "iter": 24,
-        "ms": 9.5
+        "ms": 9.4
       },
       {
         "iter": 25,
@@ -125,383 +125,383 @@
       },
       {
         "iter": 26,
-        "ms": 7.8
+        "ms": 10.4
       },
       {
         "iter": 27,
-        "ms": 6.5
+        "ms": 9.8
       },
       {
         "iter": 28,
-        "ms": 5.2
+        "ms": 7.6
       },
       {
         "iter": 29,
-        "ms": 5.8
+        "ms": 5.1
       },
       {
         "iter": 30,
-        "ms": 10.8
+        "ms": 8.9
       },
       {
         "iter": 31,
-        "ms": 5.5
+        "ms": 11.7
       },
       {
         "iter": 32,
-        "ms": 10.5
-      },
-      {
-        "iter": 33,
-        "ms": 8.4
-      },
-      {
-        "iter": 34,
-        "ms": 10.9
-      },
-      {
-        "iter": 35,
-        "ms": 5.6
-      },
-      {
-        "iter": 36,
-        "ms": 7.1
-      },
-      {
-        "iter": 37,
-        "ms": 4.7
-      },
-      {
-        "iter": 38,
-        "ms": 6.4
-      },
-      {
-        "iter": 39,
-        "ms": 6.8
-      },
-      {
-        "iter": 40,
-        "ms": 5.3
-      },
-      {
-        "iter": 41,
-        "ms": 5.1
-      },
-      {
-        "iter": 42,
-        "ms": 4.6
-      },
-      {
-        "iter": 43,
         "ms": 9.7
       },
       {
-        "iter": 44,
-        "ms": 6.4
+        "iter": 33,
+        "ms": 16.7
       },
       {
-        "iter": 45,
+        "iter": 34,
+        "ms": 9.8
+      },
+      {
+        "iter": 35,
         "ms": 7
       },
       {
-        "iter": 46,
-        "ms": 9.9
+        "iter": 36,
+        "ms": 4.4
       },
       {
-        "iter": 47,
-        "ms": 4.1
-      },
-      {
-        "iter": 48,
-        "ms": 4.8
-      },
-      {
-        "iter": 49,
-        "ms": 7.8
-      },
-      {
-        "iter": 50,
-        "ms": 9.3
-      },
-      {
-        "iter": 51,
-        "ms": 6.3
-      },
-      {
-        "iter": 52,
-        "ms": 7.9
-      },
-      {
-        "iter": 53,
-        "ms": 15
-      },
-      {
-        "iter": 54,
-        "ms": 36.9
-      },
-      {
-        "iter": 55,
-        "ms": 8.6
-      },
-      {
-        "iter": 56,
-        "ms": 12.6
-      },
-      {
-        "iter": 57,
-        "ms": 8.2
-      },
-      {
-        "iter": 58,
-        "ms": 5
-      },
-      {
-        "iter": 59,
-        "ms": 8.6
-      },
-      {
-        "iter": 60,
-        "ms": 37
-      },
-      {
-        "iter": 61,
-        "ms": 13
-      },
-      {
-        "iter": 62,
-        "ms": 4.3
-      },
-      {
-        "iter": 63,
-        "ms": 11.8
-      },
-      {
-        "iter": 64,
-        "ms": 11.4
-      },
-      {
-        "iter": 65,
-        "ms": 5.9
-      },
-      {
-        "iter": 66,
-        "ms": 11.7
-      },
-      {
-        "iter": 67,
-        "ms": 5.3
-      },
-      {
-        "iter": 68,
-        "ms": 8.8
-      },
-      {
-        "iter": 69,
-        "ms": 3.9
-      },
-      {
-        "iter": 70,
-        "ms": 3.7
-      },
-      {
-        "iter": 71,
-        "ms": 5.7
-      },
-      {
-        "iter": 72,
-        "ms": 2.7
-      },
-      {
-        "iter": 73,
-        "ms": 8.5
-      },
-      {
-        "iter": 74,
-        "ms": 18.2
-      },
-      {
-        "iter": 75,
-        "ms": 6.1
-      },
-      {
-        "iter": 76,
-        "ms": 7.7
-      },
-      {
-        "iter": 77,
-        "ms": 8.9
-      },
-      {
-        "iter": 78,
-        "ms": 10.6
-      },
-      {
-        "iter": 79,
-        "ms": 8.6
-      },
-      {
-        "iter": 80,
-        "ms": 6.6
-      },
-      {
-        "iter": 81,
-        "ms": 10.7
-      },
-      {
-        "iter": 82,
-        "ms": 5.9
-      },
-      {
-        "iter": 83,
-        "ms": 7.5
-      },
-      {
-        "iter": 84,
-        "ms": 16.1
-      },
-      {
-        "iter": 85,
-        "ms": 8.1
-      },
-      {
-        "iter": 86,
-        "ms": 6.5
-      },
-      {
-        "iter": 87,
-        "ms": 11.6
-      },
-      {
-        "iter": 88,
-        "ms": 12.5
-      },
-      {
-        "iter": 89,
-        "ms": 10.4
-      },
-      {
-        "iter": 90,
-        "ms": 3.5
-      },
-      {
-        "iter": 91,
-        "ms": 12.2
-      },
-      {
-        "iter": 92,
-        "ms": 14.7
-      },
-      {
-        "iter": 93,
-        "ms": 8.8
-      },
-      {
-        "iter": 94,
-        "ms": 12.4
-      },
-      {
-        "iter": 95,
-        "ms": 9.9
-      },
-      {
-        "iter": 96,
-        "ms": 9.9
-      },
-      {
-        "iter": 97,
-        "ms": 4.8
-      },
-      {
-        "iter": 98,
-        "ms": 11.7
-      },
-      {
-        "iter": 99,
+        "iter": 37,
         "ms": 4.2
       },
       {
-        "iter": 100,
-        "ms": 10.4
+        "iter": 38,
+        "ms": 6.9
       },
       {
-        "iter": 101,
+        "iter": 39,
+        "ms": 11.4
+      },
+      {
+        "iter": 40,
+        "ms": 10.3
+      },
+      {
+        "iter": 41,
+        "ms": 8.7
+      },
+      {
+        "iter": 42,
+        "ms": 9.4
+      },
+      {
+        "iter": 43,
+        "ms": 8.3
+      },
+      {
+        "iter": 44,
+        "ms": 8.7
+      },
+      {
+        "iter": 45,
+        "ms": 4.9
+      },
+      {
+        "iter": 46,
         "ms": 7.2
       },
       {
-        "iter": 102,
-        "ms": 7
+        "iter": 47,
+        "ms": 11.6
       },
       {
-        "iter": 103,
-        "ms": 12.8
+        "iter": 48,
+        "ms": 12.3
       },
       {
-        "iter": 104,
+        "iter": 49,
+        "ms": 10.9
+      },
+      {
+        "iter": 50,
+        "ms": 8.3
+      },
+      {
+        "iter": 51,
+        "ms": 7.5
+      },
+      {
+        "iter": 52,
+        "ms": 7.4
+      },
+      {
+        "iter": 53,
+        "ms": 8.3
+      },
+      {
+        "iter": 54,
+        "ms": 9.7
+      },
+      {
+        "iter": 55,
+        "ms": 6.2
+      },
+      {
+        "iter": 56,
+        "ms": 9.2
+      },
+      {
+        "iter": 57,
+        "ms": 6.8
+      },
+      {
+        "iter": 58,
+        "ms": 6.7
+      },
+      {
+        "iter": 59,
+        "ms": 6.3
+      },
+      {
+        "iter": 60,
+        "ms": 15.9
+      },
+      {
+        "iter": 61,
+        "ms": 6.6
+      },
+      {
+        "iter": 62,
         "ms": 7.3
       },
       {
-        "iter": 105,
-        "ms": 8.9
+        "iter": 63,
+        "ms": 10.9
       },
       {
-        "iter": 106,
-        "ms": 31.9
+        "iter": 64,
+        "ms": 6
       },
       {
-        "iter": 107,
-        "ms": 8
+        "iter": 65,
+        "ms": 5
       },
       {
-        "iter": 108,
-        "ms": 4.9
+        "iter": 66,
+        "ms": 5.8
       },
       {
-        "iter": 109,
-        "ms": 9
+        "iter": 67,
+        "ms": 7.5
       },
       {
-        "iter": 110,
-        "ms": 8.5
+        "iter": 68,
+        "ms": 7.6
       },
       {
-        "iter": 111,
-        "ms": 5.1
+        "iter": 69,
+        "ms": 7.1
       },
       {
-        "iter": 112,
-        "ms": 4.5
+        "iter": 70,
+        "ms": 9.8
       },
       {
-        "iter": 113,
-        "ms": 4.9
+        "iter": 71,
+        "ms": 12.8
       },
       {
-        "iter": 114,
-        "ms": 6.5
-      },
-      {
-        "iter": 115,
-        "ms": 12.1
-      },
-      {
-        "iter": 116,
-        "ms": 9.1
-      },
-      {
-        "iter": 117,
+        "iter": 72,
         "ms": 10.7
       },
       {
+        "iter": 73,
+        "ms": 10.6
+      },
+      {
+        "iter": 74,
+        "ms": 9.2
+      },
+      {
+        "iter": 75,
+        "ms": 7.5
+      },
+      {
+        "iter": 76,
+        "ms": 12.4
+      },
+      {
+        "iter": 77,
+        "ms": 11.2
+      },
+      {
+        "iter": 78,
+        "ms": 7.5
+      },
+      {
+        "iter": 79,
+        "ms": 6.3
+      },
+      {
+        "iter": 80,
+        "ms": 23.2
+      },
+      {
+        "iter": 81,
+        "ms": 10.9
+      },
+      {
+        "iter": 82,
+        "ms": 9.5
+      },
+      {
+        "iter": 83,
+        "ms": 10.4
+      },
+      {
+        "iter": 84,
+        "ms": 5.3
+      },
+      {
+        "iter": 85,
+        "ms": 7.2
+      },
+      {
+        "iter": 86,
+        "ms": 6.3
+      },
+      {
+        "iter": 87,
+        "ms": 8.4
+      },
+      {
+        "iter": 88,
+        "ms": 11.2
+      },
+      {
+        "iter": 89,
+        "ms": 8.5
+      },
+      {
+        "iter": 90,
+        "ms": 9.2
+      },
+      {
+        "iter": 91,
+        "ms": 8.9
+      },
+      {
+        "iter": 92,
+        "ms": 5.5
+      },
+      {
+        "iter": 93,
+        "ms": 9.1
+      },
+      {
+        "iter": 94,
+        "ms": 9.7
+      },
+      {
+        "iter": 95,
+        "ms": 11.5
+      },
+      {
+        "iter": 96,
+        "ms": 9.4
+      },
+      {
+        "iter": 97,
+        "ms": 11.5
+      },
+      {
+        "iter": 98,
+        "ms": 10.1
+      },
+      {
+        "iter": 99,
+        "ms": 8.3
+      },
+      {
+        "iter": 100,
+        "ms": 18.6
+      },
+      {
+        "iter": 101,
+        "ms": 7.8
+      },
+      {
+        "iter": 102,
+        "ms": 8.1
+      },
+      {
+        "iter": 103,
+        "ms": 8.4
+      },
+      {
+        "iter": 104,
+        "ms": 8.3
+      },
+      {
+        "iter": 105,
+        "ms": 15.3
+      },
+      {
+        "iter": 106,
+        "ms": 15.4
+      },
+      {
+        "iter": 107,
+        "ms": 40.7
+      },
+      {
+        "iter": 108,
+        "ms": 13.2
+      },
+      {
+        "iter": 109,
+        "ms": 17.2
+      },
+      {
+        "iter": 110,
+        "ms": 6.7
+      },
+      {
+        "iter": 111,
+        "ms": 8.4
+      },
+      {
+        "iter": 112,
+        "ms": 8.2
+      },
+      {
+        "iter": 113,
+        "ms": 8.7
+      },
+      {
+        "iter": 114,
+        "ms": 12
+      },
+      {
+        "iter": 115,
+        "ms": 9.3
+      },
+      {
+        "iter": 116,
+        "ms": 6.5
+      },
+      {
+        "iter": 117,
+        "ms": 7.9
+      },
+      {
         "iter": 118,
-        "ms": 12.1
+        "ms": 8.1
       },
       {
         "iter": 119,
-        "ms": 4.5
+        "ms": 7.8
       },
       {
         "iter": 120,
-        "ms": 5.3
+        "ms": 4.3
       }
     ],
     "last20App": [
@@ -509,1868 +509,1888 @@
         "n": 541,
         "iter": 101,
         "action": "deposit-primary",
-        "ms": 7.2
+        "ms": 7.8
       },
       {
         "n": 547,
         "iter": 102,
         "action": "deposit-primary",
-        "ms": 7
+        "ms": 8.1
       },
       {
         "n": 551,
         "iter": 103,
         "action": "deposit-primary",
-        "ms": 12.8
+        "ms": 8.4
       },
       {
         "n": 557,
         "iter": 104,
         "action": "deposit-primary",
-        "ms": 7.3
+        "ms": 8.3
       },
       {
         "n": 563,
         "iter": 105,
         "action": "deposit-primary",
-        "ms": 8.9
+        "ms": 15.3
       },
       {
         "n": 567,
         "iter": 106,
         "action": "deposit-primary",
-        "ms": 31.9
+        "ms": 15.4
       },
       {
         "n": 573,
         "iter": 107,
         "action": "deposit-primary",
-        "ms": 8
+        "ms": 40.7
       },
       {
         "n": 579,
         "iter": 108,
         "action": "deposit-primary",
-        "ms": 4.9
+        "ms": 13.2
       },
       {
         "n": 583,
         "iter": 109,
         "action": "deposit-primary",
-        "ms": 9
+        "ms": 17.2
       },
       {
         "n": 589,
         "iter": 110,
         "action": "deposit-primary",
-        "ms": 8.5
+        "ms": 6.7
       },
       {
         "n": 595,
         "iter": 111,
         "action": "deposit-primary",
-        "ms": 5.1
+        "ms": 8.4
       },
       {
         "n": 599,
         "iter": 112,
         "action": "deposit-primary",
-        "ms": 4.5
+        "ms": 8.2
       },
       {
         "n": 605,
         "iter": 113,
         "action": "deposit-primary",
-        "ms": 4.9
+        "ms": 8.7
       },
       {
         "n": 611,
         "iter": 114,
         "action": "deposit-primary",
-        "ms": 6.5
+        "ms": 12
       },
       {
         "n": 615,
         "iter": 115,
         "action": "deposit-primary",
-        "ms": 12.1
+        "ms": 9.3
       },
       {
         "n": 621,
         "iter": 116,
         "action": "deposit-primary",
-        "ms": 9.1
+        "ms": 6.5
       },
       {
         "n": 627,
         "iter": 117,
         "action": "deposit-primary",
-        "ms": 10.7
+        "ms": 7.9
       },
       {
         "n": 631,
         "iter": 118,
         "action": "deposit-primary",
-        "ms": 12.1
+        "ms": 8.1
       },
       {
         "n": 635,
         "iter": 119,
         "action": "deposit-primary",
-        "ms": 4.5
+        "ms": 7.8
       },
       {
         "n": 639,
         "iter": 120,
         "action": "deposit-primary",
-        "ms": 5.3
+        "ms": 4.3
       }
     ],
     "last20Pass140": 20,
     "last20DriverMs": [
+      141,
+      125,
+      140,
+      109,
+      107,
+      139,
+      257,
+      165,
+      201,
+      130,
+      163,
+      139,
+      125,
+      110,
+      136,
       127,
-      157,
-      109,
-      122,
-      145,
-      296,
-      97,
-      99,
-      131,
-      119,
-      107,
-      208,
-      98,
-      124,
-      108,
-      134,
-      107,
-      85,
-      109,
-      128
+      166,
+      162,
+      176,
+      366
     ],
-    "last20DriverPass140": 16,
-    "last20DriverPass200": 18,
+    "last20DriverPass140": 11,
+    "last20DriverPass200": 17,
     "recoveryApp": [
       {
         "ord": 1,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 35.7,
-        "at": 1796866489580
+        "ms": 80.2,
+        "at": 1796872908740
       },
       {
         "ord": 2,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 58.8,
-        "at": 1796866493341
+        "ms": 61.7,
+        "at": 1796872915458
       },
       {
         "ord": 3,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.1,
-        "at": 1796866496146
+        "ms": 35.9,
+        "at": 1796872919394
       },
       {
         "ord": 4,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 89.5,
-        "at": 1796866497238
+        "ms": 315.5,
+        "at": 1796872920549
       },
       {
         "ord": 5,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 34.1,
-        "at": 1796866502195
+        "ms": 59.2,
+        "at": 1796872927159
       },
       {
         "ord": 6,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 58.5,
-        "at": 1796866504340
+        "ms": 29,
+        "at": 1796872930457
       },
       {
         "ord": 7,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 79,
-        "at": 1796866508141
+        "ms": 26.5,
+        "at": 1796872935487
       },
       {
         "ord": 8,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 35.4,
-        "at": 1796866520965
+        "ms": 57.4,
+        "at": 1796872949161
       },
       {
         "ord": 9,
         "kind": "approval",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 34.3,
-        "at": 1796866524043
+        "ms": 69.8,
+        "at": 1796872954630
       },
       {
         "ord": 10,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 89.1,
-        "at": 1796866526136
+        "ms": 61.2,
+        "at": 1796872956959
       },
       {
         "ord": 11,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 90.4,
-        "at": 1796866528854
+        "ms": 121.4,
+        "at": 1796872960338
       },
       {
         "ord": 12,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 138.5,
-        "at": 1796866530236
+        "ms": 259.7,
+        "at": 1796872961633
       },
       {
         "ord": 13,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 122,
-        "at": 1796866536033
+        "ms": 21.5,
+        "at": 1796872965673
       },
       {
         "ord": 14,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.6,
-        "at": 1796866539143
+        "ms": 75,
+        "at": 1796872968935
       },
       {
         "ord": 15,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 73,
-        "at": 1796866543253
+        "ms": 46.8,
+        "at": 1796872974853
       },
       {
         "ord": 16,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 54,
-        "at": 1796866546639
+        "ms": 34.4,
+        "at": 1796872977939
       },
       {
         "ord": 17,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 71.3,
-        "at": 1796866552459
+        "ms": 38,
+        "at": 1796872982403
       },
       {
         "ord": 18,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 89.3,
-        "at": 1796866556953
+        "ms": 23.7,
+        "at": 1796872986139
       },
       {
         "ord": 19,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 105.4,
-        "at": 1796866562039
+        "ms": 19.4,
+        "at": 1796872991251
       },
       {
         "ord": 20,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 49.3,
-        "at": 1796866564745
+        "ms": 28.2,
+        "at": 1796872993960
       },
       {
         "ord": 21,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 41.1,
-        "at": 1796866568548
+        "ms": 35.5,
+        "at": 1796872996798
       },
       {
         "ord": 22,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 31.8,
-        "at": 1796866569661
+        "ms": 22.1,
+        "at": 1796872997567
       },
       {
         "ord": 23,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 40,
-        "at": 1796866572148
+        "ms": 212.4,
+        "at": 1796873000329
       },
       {
         "ord": 24,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 52.9,
-        "at": 1796866574625
+        "ms": 95.2,
+        "at": 1796873003921
       },
       {
         "ord": 25,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 60.6,
-        "at": 1796866578654
+        "ms": 38.9,
+        "at": 1796873009938
       },
       {
         "ord": 26,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 183.2,
-        "at": 1796866582730
+        "ms": 36.9,
+        "at": 1796873013928
       },
       {
         "ord": 27,
         "kind": "approval",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 105,
-        "at": 1796866587428
+        "ms": 93.3,
+        "at": 1796873020535
       },
       {
         "ord": 28,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 62.3,
-        "at": 1796866589951
+        "ms": 54.4,
+        "at": 1796873023348
       },
       {
         "ord": 29,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 34.3,
-        "at": 1796866593965
+        "ms": 62.2,
+        "at": 1796873028524
       },
       {
         "ord": 30,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 50.2,
-        "at": 1796866596641
+        "ms": 26.1,
+        "at": 1796873031851
       },
       {
         "ord": 31,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 62.1,
-        "at": 1796866599056
+        "ms": 71.3,
+        "at": 1796873034817
       },
       {
         "ord": 32,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 41.2,
-        "at": 1796866600132
+        "ms": 135.6,
+        "at": 1796873035657
       },
       {
         "ord": 33,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 60.7,
-        "at": 1796866602147
+        "ms": 23.6,
+        "at": 1796873037930
       },
       {
         "ord": 34,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 60.8,
-        "at": 1796866605833
+        "ms": 31.6,
+        "at": 1796873041827
       },
       {
         "ord": 35,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 54.7,
-        "at": 1796866609718
+        "ms": 27,
+        "at": 1796873046548
       },
       {
         "ord": 36,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.4,
-        "at": 1796866612135
+        "ms": 25,
+        "at": 1796873049266
       },
       {
         "ord": 37,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 84.2,
-        "at": 1796866616030
+        "ms": 55.8,
+        "at": 1796873054313
       },
       {
         "ord": 38,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 100.7,
-        "at": 1796866618920
+        "ms": 67.5,
+        "at": 1796873057424
       },
       {
         "ord": 39,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 24.9,
-        "at": 1796866622371
+        "ms": 74.3,
+        "at": 1796873062413
       },
       {
         "ord": 40,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 31.9,
-        "at": 1796866625092
+        "ms": 25.2,
+        "at": 1796873065830
       },
       {
         "ord": 41,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.1,
-        "at": 1796866630046
+        "ms": 38.2,
+        "at": 1796873070855
       },
       {
         "ord": 42,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 40.8,
-        "at": 1796866631030
+        "ms": 67.8,
+        "at": 1796873072421
       },
       {
         "ord": 43,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 42,
-        "at": 1796866632942
+        "ms": 50.1,
+        "at": 1796873075229
       },
       {
         "ord": 44,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 41.7,
-        "at": 1796866636928
+        "ms": 63.9,
+        "at": 1796873081145
       },
       {
         "ord": 45,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 40.4,
-        "at": 1796866638982
+        "ms": 157.5,
+        "at": 1796873085222
       },
       {
         "ord": 46,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 46.8,
-        "at": 1796866644747
+        "ms": 136.7,
+        "at": 1796873092325
       },
       {
         "ord": 47,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 95.8,
-        "at": 1796866647021
+        "ms": 48,
+        "at": 1796873095450
       },
       {
         "ord": 48,
         "kind": "approval",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 19.7,
-        "at": 1796866654341
+        "ms": 24.6,
+        "at": 1796873101936
       },
       {
         "ord": 49,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 22.4,
-        "at": 1796866656048
+        "ms": 24.6,
+        "at": 1796873103790
       },
       {
         "ord": 50,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 68.2,
-        "at": 1796866659828
+        "ms": 47.2,
+        "at": 1796873108432
       },
       {
         "ord": 51,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 38.4,
-        "at": 1796866661916
+        "ms": 21.1,
+        "at": 1796873111219
       },
       {
         "ord": 52,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 55.8,
-        "at": 1796866663938
+        "ms": 46.4,
+        "at": 1796873114216
       },
       {
         "ord": 53,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 23.6,
-        "at": 1796866664719
+        "ms": 100.5,
+        "at": 1796873115017
       },
       {
         "ord": 54,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 31.3,
-        "at": 1796866666168
+        "ms": 18.9,
+        "at": 1796873117330
       },
       {
         "ord": 55,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 34.4,
-        "at": 1796866668327
+        "ms": 122.3,
+        "at": 1796873120811
       },
       {
         "ord": 56,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 58,
-        "at": 1796866672422
+        "ms": 142.1,
+        "at": 1796873126111
       },
       {
         "ord": 57,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 68.5,
-        "at": 1796866674620
+        "ms": 33.9,
+        "at": 1796873129243
       },
       {
         "ord": 58,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 41.6,
-        "at": 1796866677915
+        "ms": 25.9,
+        "at": 1796873134236
       },
       {
         "ord": 59,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 54.8,
-        "at": 1796866680538
+        "ms": 20.8,
+        "at": 1796873137713
       },
       {
         "ord": 60,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 41.7,
-        "at": 1796866686613
+        "ms": 183.5,
+        "at": 1796873145345
       },
       {
         "ord": 61,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 192.8,
-        "at": 1796866688726
+        "ms": 149.3,
+        "at": 1796873150309
       },
       {
         "ord": 62,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 62.7,
-        "at": 1796866692418
+        "ms": 66.2,
+        "at": 1796873157736
       },
       {
         "ord": 63,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 122.5,
-        "at": 1796866694927
+        "ms": 154,
+        "at": 1796873162610
       },
       {
         "ord": 64,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 31.5,
-        "at": 1796866697248
+        "ms": 66.3,
+        "at": 1796873166407
       },
       {
         "ord": 65,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 35.5,
-        "at": 1796866698120
+        "ms": 72.7,
+        "at": 1796873167315
       },
       {
         "ord": 66,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 35.3,
-        "at": 1796866700139
+        "ms": 111.5,
+        "at": 1796873170020
       },
       {
         "ord": 67,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 133,
-        "at": 1796866702825
+        "ms": 39.1,
+        "at": 1796873173579
       },
       {
         "ord": 68,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 70.9,
-        "at": 1796866707228
+        "ms": 29.6,
+        "at": 1796873178616
       },
       {
         "ord": 69,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 62.2,
-        "at": 1796866709611
+        "ms": 25.4,
+        "at": 1796873182328
       },
       {
         "ord": 70,
         "kind": "approval",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 93,
-        "at": 1796866714319
+        "ms": 90.2,
+        "at": 1796873188301
       },
       {
         "ord": 71,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 70.9,
-        "at": 1796866716422
+        "ms": 48.5,
+        "at": 1796873190604
       },
       {
         "ord": 72,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 52.9,
-        "at": 1796866720829
+        "ms": 45.4,
+        "at": 1796873195605
       },
       {
         "ord": 73,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 62.3,
-        "at": 1796866724148
+        "ms": 67.6,
+        "at": 1796873198509
       },
       {
         "ord": 74,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 126.4,
-        "at": 1796866728315
+        "ms": 57.3,
+        "at": 1796873203506
       },
       {
         "ord": 75,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.2,
-        "at": 1796866731121
+        "ms": 29.4,
+        "at": 1796873206216
       },
       {
         "ord": 76,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 39.5,
-        "at": 1796866733128
+        "ms": 110.9,
+        "at": 1796873209300
       },
       {
         "ord": 77,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 30.5,
-        "at": 1796866737041
+        "ms": 32,
+        "at": 1796873214730
       },
       {
         "ord": 78,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 50.2,
-        "at": 1796866737919
+        "ms": 103.1,
+        "at": 1796873215705
       },
       {
         "ord": 79,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 73,
-        "at": 1796866739820
+        "ms": 29.5,
+        "at": 1796873218346
       },
       {
         "ord": 80,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 123.8,
-        "at": 1796866744310
+        "ms": 68.3,
+        "at": 1796873224904
       },
       {
         "ord": 81,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 124.1,
-        "at": 1796866747318
+        "ms": 86.4,
+        "at": 1796873229817
       },
       {
         "ord": 82,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 74.5,
-        "at": 1796866751928
+        "ms": 56.2,
+        "at": 1796873235412
       },
       {
         "ord": 83,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 54.4,
-        "at": 1796866754724
+        "ms": 93.2,
+        "at": 1796873239509
       },
       {
         "ord": 84,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 36.7,
-        "at": 1796866759447
+        "ms": 46,
+        "at": 1796873245604
       },
       {
         "ord": 85,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 31.7,
-        "at": 1796866761858
+        "ms": 122.4,
+        "at": 1796873251293
       },
       {
         "ord": 86,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 61.6,
-        "at": 1796866765740
+        "ms": 54.9,
+        "at": 1796873259227
       },
       {
         "ord": 87,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 51.6,
-        "at": 1796866767916
+        "ms": 27.2,
+        "at": 1796873262707
       },
       {
         "ord": 88,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 63.3,
-        "at": 1796866772329
+        "ms": 106.8,
+        "at": 1796873270797
       },
       {
         "ord": 89,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 63.1,
-        "at": 1796866774606
+        "ms": 34.2,
+        "at": 1796873274710
       },
       {
         "ord": 90,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 46.6,
-        "at": 1796866778225
+        "ms": 50.4,
+        "at": 1796873280919
       },
       {
         "ord": 91,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 47.1,
-        "at": 1796866780911
+        "ms": 87.7,
+        "at": 1796873284918
       },
       {
         "ord": 92,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 37.6,
-        "at": 1796866783542
+        "ms": 90.5,
+        "at": 1796873289089
       },
       {
         "ord": 93,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 49.3,
-        "at": 1796866785230
+        "ms": 44.6,
+        "at": 1796873291903
       },
       {
         "ord": 94,
         "kind": "receipt",
         "hasReceipt": true,
         "profileDown": false,
-        "ms": 68.7,
-        "at": 1796866787121
+        "ms": 51,
+        "at": 1796873295013
       }
     ],
     "recoveryWallLog": [
       {
         "tag": "iter2-mid-recover",
         "kind": "receipt",
-        "code": "504352",
-        "orig": "504352",
-        "wallMs": 158,
-        "appMs": 35.7,
+        "code": "070233",
+        "orig": "070233",
+        "wallMs": 179,
+        "appMs": 80.2,
         "ord": 1,
         "profileDown": false
       },
       {
         "tag": "iter4-mid-recover",
         "kind": "receipt",
-        "code": "951610",
-        "orig": "951610",
-        "wallMs": 133,
-        "appMs": 58.8,
+        "code": "442828",
+        "orig": "442828",
+        "wallMs": 212,
+        "appMs": 61.7,
         "ord": 2,
         "profileDown": false
       },
       {
         "tag": "iter5-multi-visit1",
         "kind": "receipt",
-        "code": "143191",
-        "orig": "143191",
-        "wallMs": 148,
-        "appMs": 47.1,
+        "code": "092779",
+        "orig": "092779",
+        "wallMs": 134,
+        "appMs": 35.9,
         "ord": 3,
         "profileDown": false
       },
       {
         "tag": "iter5-multi-visit2",
         "kind": "receipt",
-        "code": "143191",
-        "orig": "143191",
-        "wallMs": 273,
-        "appMs": 89.5,
+        "code": "092779",
+        "orig": "092779",
+        "wallMs": 481,
+        "appMs": 315.5,
         "ord": 4,
         "profileDown": false
       },
       {
         "tag": "iter7-late-return",
         "kind": "receipt",
-        "code": "799471",
-        "orig": "799471",
-        "wallMs": 116,
-        "appMs": 34.1,
+        "code": "011334",
+        "orig": "011334",
+        "wallMs": 208,
+        "appMs": 59.2,
         "ord": 5,
         "profileDown": false
       },
       {
         "tag": "iter8-mid-recover",
         "kind": "receipt",
-        "code": "704264",
-        "orig": "704264",
-        "wallMs": 163,
-        "appMs": 58.5,
+        "code": "271120",
+        "orig": "271120",
+        "wallMs": 105,
+        "appMs": 29,
         "ord": 6,
         "profileDown": false
       },
       {
         "tag": "iter10-mid-recover",
         "kind": "receipt",
-        "code": "940278",
-        "orig": "940278",
-        "wallMs": 154,
-        "appMs": 79,
+        "code": "516694",
+        "orig": "516694",
+        "wallMs": 136,
+        "appMs": 26.5,
         "ord": 7,
         "profileDown": false
       },
       {
         "tag": "iter11-mid-recover",
         "kind": "receipt",
-        "code": "490821",
-        "orig": "490821",
-        "wallMs": 180,
-        "appMs": 35.4,
+        "code": "802765",
+        "orig": "802765",
+        "wallMs": 285,
+        "appMs": 57.4,
         "ord": 8,
         "profileDown": false
       },
       {
         "tag": "iter13-mid-recover",
         "kind": "receipt",
-        "code": "563462",
-        "orig": "563462",
-        "wallMs": 209,
-        "appMs": 89.1,
+        "code": "661226",
+        "orig": "661226",
+        "wallMs": 225,
+        "appMs": 61.2,
         "ord": 10,
         "profileDown": false
       },
       {
         "tag": "iter14-multi-visit1",
         "kind": "receipt",
-        "code": "949402",
-        "orig": "949402",
-        "wallMs": 223,
-        "appMs": 90.4,
+        "code": "532828",
+        "orig": "532828",
+        "wallMs": 267,
+        "appMs": 121.4,
         "ord": 11,
         "profileDown": false
       },
       {
         "tag": "iter14-multi-visit2",
         "kind": "receipt",
-        "code": "949402",
-        "orig": "949402",
-        "wallMs": 295,
-        "appMs": 138.5,
+        "code": "532828",
+        "orig": "532828",
+        "wallMs": 411,
+        "appMs": 259.7,
         "ord": 12,
         "profileDown": false
       },
       {
         "tag": "iter16-mid-recover",
         "kind": "receipt",
-        "code": "976885",
-        "orig": "976885",
-        "wallMs": 282,
-        "appMs": 122,
+        "code": "417351",
+        "orig": "417351",
+        "wallMs": 86,
+        "appMs": 21.5,
         "ord": 13,
         "profileDown": false
       },
       {
         "tag": "iter17-mid-recover",
         "kind": "receipt",
-        "code": "877980",
-        "orig": "877980",
-        "wallMs": 205,
-        "appMs": 47.6,
+        "code": "763747",
+        "orig": "763747",
+        "wallMs": 209,
+        "appMs": 75,
         "ord": 14,
         "profileDown": false
       },
       {
         "tag": "iter19-mid-recover",
         "kind": "receipt",
-        "code": "393398",
-        "orig": "393398",
-        "wallMs": 210,
-        "appMs": 73,
+        "code": "554580",
+        "orig": "554580",
+        "wallMs": 171,
+        "appMs": 46.8,
         "ord": 15,
         "profileDown": false
       },
       {
         "tag": "iter20-mid-recover",
         "kind": "receipt",
-        "code": "077014",
-        "orig": "077014",
-        "wallMs": 193,
-        "appMs": 54,
+        "code": "739055",
+        "orig": "739055",
+        "wallMs": 121,
+        "appMs": 34.4,
         "ord": 16,
         "profileDown": false
       },
       {
         "tag": "iter22-mid-recover",
         "kind": "receipt",
-        "code": "982851",
-        "orig": "982851",
-        "wallMs": 233,
-        "appMs": 71.3,
+        "code": "572972",
+        "orig": "572972",
+        "wallMs": 106,
+        "appMs": 38,
         "ord": 17,
         "profileDown": false
       },
       {
         "tag": "iter23-late-return",
         "kind": "receipt",
-        "code": "239369",
-        "orig": "239369",
-        "wallMs": 211,
-        "appMs": 89.3,
+        "code": "064494",
+        "orig": "064494",
+        "wallMs": 91,
+        "appMs": 23.7,
         "ord": 18,
         "profileDown": false
       },
       {
         "tag": "iter25-mid-recover",
         "kind": "receipt",
-        "code": "441664",
-        "orig": "441664",
-        "wallMs": 245,
-        "appMs": 105.4,
+        "code": "802859",
+        "orig": "802859",
+        "wallMs": 91,
+        "appMs": 19.4,
         "ord": 19,
         "profileDown": false
       },
       {
         "tag": "iter26-mid-recover",
         "kind": "receipt",
-        "code": "118112",
-        "orig": "118112",
-        "wallMs": 202,
-        "appMs": 49.3,
+        "code": "794125",
+        "orig": "794125",
+        "wallMs": 128,
+        "appMs": 28.2,
         "ord": 20,
         "profileDown": false
       },
       {
         "tag": "iter27-multi-visit1",
         "kind": "receipt",
-        "code": "492581",
-        "orig": "492581",
-        "wallMs": 199,
-        "appMs": 41.1,
+        "code": "296915",
+        "orig": "296915",
+        "wallMs": 111,
+        "appMs": 35.5,
         "ord": 21,
         "profileDown": false
       },
       {
         "tag": "iter27-multi-visit2",
         "kind": "receipt",
-        "code": "492581",
-        "orig": "492581",
-        "wallMs": 157,
-        "appMs": 31.8,
+        "code": "296915",
+        "orig": "296915",
+        "wallMs": 113,
+        "appMs": 22.1,
         "ord": 22,
         "profileDown": false
       },
       {
         "tag": "iter28-mid-recover",
         "kind": "receipt",
-        "code": "345725",
-        "orig": "345725",
-        "wallMs": 196,
-        "appMs": 40,
+        "code": "051471",
+        "orig": "051471",
+        "wallMs": 384,
+        "appMs": 212.4,
         "ord": 23,
         "profileDown": false
       },
       {
         "tag": "iter29-mid-recover",
         "kind": "receipt",
-        "code": "766917",
-        "orig": "766917",
-        "wallMs": 123,
-        "appMs": 52.9,
+        "code": "191798",
+        "orig": "191798",
+        "wallMs": 190,
+        "appMs": 95.2,
         "ord": 24,
         "profileDown": false
       },
       {
         "tag": "iter31-mid-recover",
         "kind": "receipt",
-        "code": "777923",
-        "orig": "777923",
-        "wallMs": 178,
-        "appMs": 60.6,
+        "code": "817145",
+        "orig": "817145",
+        "wallMs": 115,
+        "appMs": 38.9,
         "ord": 25,
         "profileDown": false
       },
       {
         "tag": "iter32-mid-recover",
         "kind": "receipt",
-        "code": "364031",
-        "orig": "364031",
-        "wallMs": 363,
-        "appMs": 183.2,
+        "code": "524906",
+        "orig": "524906",
+        "wallMs": 127,
+        "appMs": 36.9,
         "ord": 26,
         "profileDown": false
       },
       {
         "tag": "iter35-mid-recover",
         "kind": "receipt",
-        "code": "965677",
-        "orig": "965677",
-        "wallMs": 200,
-        "appMs": 62.3,
+        "code": "931256",
+        "orig": "931256",
+        "wallMs": 193,
+        "appMs": 54.4,
         "ord": 28,
         "profileDown": false
       },
       {
         "tag": "iter37-mid-recover",
         "kind": "receipt",
-        "code": "788562",
-        "orig": "788562",
-        "wallMs": 200,
-        "appMs": 34.3,
+        "code": "409891",
+        "orig": "409891",
+        "wallMs": 146,
+        "appMs": 62.2,
         "ord": 29,
         "profileDown": false
       },
       {
         "tag": "iter38-mid-recover",
         "kind": "receipt",
-        "code": "072664",
-        "orig": "072664",
-        "wallMs": 179,
-        "appMs": 50.2,
+        "code": "061520",
+        "orig": "061520",
+        "wallMs": 84,
+        "appMs": 26.1,
         "ord": 30,
         "profileDown": false
       },
       {
         "tag": "iter39-multi-visit1",
         "kind": "receipt",
-        "code": "424533",
-        "orig": "424533",
-        "wallMs": 189,
-        "appMs": 62.1,
+        "code": "966752",
+        "orig": "966752",
+        "wallMs": 138,
+        "appMs": 71.3,
         "ord": 31,
         "profileDown": false
       },
       {
         "tag": "iter39-multi-visit2",
         "kind": "receipt",
-        "code": "424533",
-        "orig": "424533",
-        "wallMs": 124,
-        "appMs": 41.2,
+        "code": "966752",
+        "orig": "966752",
+        "wallMs": 268,
+        "appMs": 135.6,
         "ord": 32,
         "profileDown": false
       },
       {
         "tag": "iter40-mid-recover",
         "kind": "receipt",
-        "code": "209138",
-        "orig": "209138",
-        "wallMs": 267,
-        "appMs": 60.7,
+        "code": "898622",
+        "orig": "898622",
+        "wallMs": 89,
+        "appMs": 23.6,
         "ord": 33,
         "profileDown": false
       },
       {
         "tag": "iter41-late-return",
         "kind": "receipt",
-        "code": "704892",
-        "orig": "704892",
-        "wallMs": 144,
-        "appMs": 60.8,
+        "code": "010814",
+        "orig": "010814",
+        "wallMs": 117,
+        "appMs": 31.6,
         "ord": 34,
         "profileDown": false
       },
       {
         "tag": "iter43-mid-recover",
         "kind": "receipt",
-        "code": "854639",
-        "orig": "854639",
-        "wallMs": 182,
-        "appMs": 54.7,
+        "code": "335717",
+        "orig": "335717",
+        "wallMs": 152,
+        "appMs": 27,
         "ord": 35,
         "profileDown": false
       },
       {
         "tag": "iter44-mid-recover",
         "kind": "receipt",
-        "code": "184451",
-        "orig": "184451",
-        "wallMs": 112,
-        "appMs": 47.4,
+        "code": "481256",
+        "orig": "481256",
+        "wallMs": 102,
+        "appMs": 25,
         "ord": 36,
         "profileDown": false
       },
       {
         "tag": "iter46-mid-recover",
         "kind": "receipt",
-        "code": "965781",
-        "orig": "965781",
-        "wallMs": 189,
-        "appMs": 84.2,
+        "code": "470002",
+        "orig": "470002",
+        "wallMs": 199,
+        "appMs": 55.8,
         "ord": 37,
         "profileDown": false
       },
       {
         "tag": "iter47-mid-recover",
         "kind": "receipt",
-        "code": "645185",
-        "orig": "645185",
-        "wallMs": 271,
-        "appMs": 100.7,
+        "code": "035414",
+        "orig": "035414",
+        "wallMs": 209,
+        "appMs": 67.5,
         "ord": 38,
         "profileDown": false
       },
       {
         "tag": "iter49-mid-recover",
         "kind": "receipt",
-        "code": "329619",
-        "orig": "329619",
-        "wallMs": 144,
-        "appMs": 24.9,
+        "code": "225548",
+        "orig": "225548",
+        "wallMs": 153,
+        "appMs": 74.3,
         "ord": 39,
         "profileDown": false
       },
       {
         "tag": "iter50-mid-recover",
         "kind": "receipt",
-        "code": "540366",
-        "orig": "540366",
-        "wallMs": 115,
-        "appMs": 31.9,
+        "code": "179872",
+        "orig": "179872",
+        "wallMs": 84,
+        "appMs": 25.2,
         "ord": 40,
         "profileDown": false
       },
       {
         "tag": "iter52-multi-visit1",
         "kind": "receipt",
-        "code": "799142",
-        "orig": "799142",
-        "wallMs": 185,
-        "appMs": 47.1,
+        "code": "410792",
+        "orig": "410792",
+        "wallMs": 195,
+        "appMs": 38.2,
         "ord": 41,
         "profileDown": false
       },
       {
         "tag": "iter52-multi-visit2",
         "kind": "receipt",
-        "code": "799142",
-        "orig": "799142",
-        "wallMs": 135,
-        "appMs": 40.8,
+        "code": "410792",
+        "orig": "410792",
+        "wallMs": 169,
+        "appMs": 67.8,
         "ord": 42,
         "profileDown": false
       },
       {
         "tag": "iter53-mid-recover",
         "kind": "receipt",
-        "code": "267451",
-        "orig": "267451",
-        "wallMs": 142,
-        "appMs": 42,
+        "code": "612173",
+        "orig": "612173",
+        "wallMs": 122,
+        "appMs": 50.1,
         "ord": 43,
         "profileDown": false
       },
       {
         "tag": "iter55-mid-recover",
         "kind": "receipt",
-        "code": "555409",
-        "orig": "555409",
-        "wallMs": 176,
-        "appMs": 41.7,
+        "code": "212453",
+        "orig": "212453",
+        "wallMs": 216,
+        "appMs": 63.9,
         "ord": 44,
         "profileDown": false
       },
       {
         "tag": "iter56-mid-recover",
         "kind": "receipt",
-        "code": "863636",
-        "orig": "863636",
-        "wallMs": 137,
-        "appMs": 40.4,
+        "code": "697532",
+        "orig": "697532",
+        "wallMs": 316,
+        "appMs": 157.5,
         "ord": 45,
         "profileDown": false
       },
       {
         "tag": "iter58-late-return",
         "kind": "receipt",
-        "code": "256638",
-        "orig": "256638",
-        "wallMs": 204,
-        "appMs": 46.8,
+        "code": "079144",
+        "orig": "079144",
+        "wallMs": 229,
+        "appMs": 136.7,
         "ord": 46,
         "profileDown": false
       },
       {
         "tag": "iter59-mid-recover",
         "kind": "receipt",
-        "code": "067190",
-        "orig": "067190",
-        "wallMs": 376,
-        "appMs": 95.8,
+        "code": "371716",
+        "orig": "371716",
+        "wallMs": 183,
+        "appMs": 48,
         "ord": 47,
         "profileDown": false
       },
       {
         "tag": "iter62-mid-recover",
         "kind": "receipt",
-        "code": "170116",
-        "orig": "170116",
-        "wallMs": 97,
-        "appMs": 22.4,
+        "code": "263698",
+        "orig": "263698",
+        "wallMs": 94,
+        "appMs": 24.6,
         "ord": 49,
         "profileDown": false
       },
       {
         "tag": "iter64-mid-recover",
         "kind": "receipt",
-        "code": "153320",
-        "orig": "153320",
-        "wallMs": 132,
-        "appMs": 68.2,
+        "code": "382492",
+        "orig": "382492",
+        "wallMs": 160,
+        "appMs": 47.2,
         "ord": 50,
         "profileDown": false
       },
       {
         "tag": "iter65-mid-recover",
         "kind": "receipt",
-        "code": "508064",
-        "orig": "508064",
-        "wallMs": 106,
-        "appMs": 38.4,
+        "code": "061359",
+        "orig": "061359",
+        "wallMs": 95,
+        "appMs": 21.1,
         "ord": 51,
         "profileDown": false
       },
       {
         "tag": "iter66-multi-visit1",
         "kind": "receipt",
-        "code": "826636",
-        "orig": "826636",
-        "wallMs": 179,
-        "appMs": 55.8,
+        "code": "635756",
+        "orig": "635756",
+        "wallMs": 124,
+        "appMs": 46.4,
         "ord": 52,
         "profileDown": false
       },
       {
         "tag": "iter66-multi-visit2",
         "kind": "receipt",
-        "code": "826636",
-        "orig": "826636",
-        "wallMs": 102,
-        "appMs": 23.6,
+        "code": "635756",
+        "orig": "635756",
+        "wallMs": 282,
+        "appMs": 100.5,
         "ord": 53,
         "profileDown": false
       },
       {
         "tag": "iter67-mid-recover",
         "kind": "receipt",
-        "code": "660432",
-        "orig": "660432",
-        "wallMs": 147,
-        "appMs": 31.3,
+        "code": "152986",
+        "orig": "152986",
+        "wallMs": 78,
+        "appMs": 18.9,
         "ord": 54,
         "profileDown": false
       },
       {
         "tag": "iter68-mid-recover",
         "kind": "receipt",
-        "code": "331807",
-        "orig": "331807",
-        "wallMs": 126,
-        "appMs": 34.4,
+        "code": "766535",
+        "orig": "766535",
+        "wallMs": 260,
+        "appMs": 122.3,
         "ord": 55,
         "profileDown": false
       },
       {
         "tag": "iter70-mid-recover",
         "kind": "receipt",
-        "code": "855340",
-        "orig": "855340",
-        "wallMs": 210,
-        "appMs": 58,
+        "code": "485631",
+        "orig": "485631",
+        "wallMs": 306,
+        "appMs": 142.1,
         "ord": 56,
         "profileDown": false
       },
       {
         "tag": "iter71-mid-recover",
         "kind": "receipt",
-        "code": "227529",
-        "orig": "227529",
-        "wallMs": 195,
-        "appMs": 68.5,
+        "code": "819567",
+        "orig": "819567",
+        "wallMs": 144,
+        "appMs": 33.9,
         "ord": 57,
         "profileDown": false
       },
       {
         "tag": "iter73-mid-recover",
         "kind": "receipt",
-        "code": "077089",
-        "orig": "077089",
-        "wallMs": 120,
-        "appMs": 41.6,
+        "code": "222129",
+        "orig": "222129",
+        "wallMs": 167,
+        "appMs": 25.9,
         "ord": 58,
         "profileDown": false
       },
       {
         "tag": "iter74-mid-recover",
         "kind": "receipt",
-        "code": "850587",
-        "orig": "850587",
-        "wallMs": 197,
-        "appMs": 54.8,
+        "code": "864369",
+        "orig": "864369",
+        "wallMs": 80,
+        "appMs": 20.8,
         "ord": 59,
         "profileDown": false
       },
       {
         "tag": "iter76-late-return",
         "kind": "receipt",
-        "code": "288685",
-        "orig": "288685",
-        "wallMs": 109,
-        "appMs": 41.7,
+        "code": "970964",
+        "orig": "970964",
+        "wallMs": 506,
+        "appMs": 183.5,
         "ord": 60,
         "profileDown": false
       },
       {
         "tag": "iter77-mid-recover",
         "kind": "receipt",
-        "code": "784747",
-        "orig": "784747",
-        "wallMs": 381,
-        "appMs": 192.8,
+        "code": "569854",
+        "orig": "569854",
+        "wallMs": 468,
+        "appMs": 149.3,
         "ord": 61,
         "profileDown": false
       },
       {
         "tag": "iter79-mid-recover",
         "kind": "receipt",
-        "code": "268592",
-        "orig": "268592",
-        "wallMs": 236,
-        "appMs": 62.7,
+        "code": "066076",
+        "orig": "066076",
+        "wallMs": 217,
+        "appMs": 66.2,
         "ord": 62,
         "profileDown": false
       },
       {
         "tag": "iter80-mid-recover",
         "kind": "receipt",
-        "code": "843335",
-        "orig": "843335",
-        "wallMs": 253,
-        "appMs": 122.5,
+        "code": "025464",
+        "orig": "025464",
+        "wallMs": 315,
+        "appMs": 154,
         "ord": 63,
         "profileDown": false
       },
       {
         "tag": "iter81-multi-visit1",
         "kind": "receipt",
-        "code": "972903",
-        "orig": "972903",
-        "wallMs": 161,
-        "appMs": 31.5,
+        "code": "020109",
+        "orig": "020109",
+        "wallMs": 148,
+        "appMs": 66.3,
         "ord": 64,
         "profileDown": false
       },
       {
         "tag": "iter81-multi-visit2",
         "kind": "receipt",
-        "code": "972903",
-        "orig": "972903",
-        "wallMs": 110,
-        "appMs": 35.5,
+        "code": "020109",
+        "orig": "020109",
+        "wallMs": 139,
+        "appMs": 72.7,
         "ord": 65,
         "profileDown": false
       },
       {
         "tag": "iter82-mid-recover",
         "kind": "receipt",
-        "code": "044964",
-        "orig": "044964",
-        "wallMs": 166,
-        "appMs": 35.3,
+        "code": "509001",
+        "orig": "509001",
+        "wallMs": 271,
+        "appMs": 111.5,
         "ord": 66,
         "profileDown": false
       },
       {
         "tag": "iter83-mid-recover",
         "kind": "receipt",
-        "code": "663663",
-        "orig": "663663",
-        "wallMs": 285,
-        "appMs": 133,
+        "code": "635947",
+        "orig": "635947",
+        "wallMs": 139,
+        "appMs": 39.1,
         "ord": 67,
         "profileDown": false
       },
       {
         "tag": "iter85-mid-recover",
         "kind": "receipt",
-        "code": "056063",
-        "orig": "056063",
-        "wallMs": 250,
-        "appMs": 70.9,
+        "code": "227391",
+        "orig": "227391",
+        "wallMs": 97,
+        "appMs": 29.6,
         "ord": 68,
         "profileDown": false
       },
       {
         "tag": "iter86-mid-recover",
         "kind": "receipt",
-        "code": "177354",
-        "orig": "177354",
-        "wallMs": 133,
-        "appMs": 62.2,
+        "code": "591027",
+        "orig": "591027",
+        "wallMs": 135,
+        "appMs": 25.4,
         "ord": 69,
         "profileDown": false
       },
       {
         "tag": "iter89-mid-recover",
         "kind": "receipt",
-        "code": "264834",
-        "orig": "264834",
-        "wallMs": 258,
-        "appMs": 70.9,
+        "code": "369241",
+        "orig": "369241",
+        "wallMs": 140,
+        "appMs": 48.5,
         "ord": 71,
         "profileDown": false
       },
       {
         "tag": "iter91-mid-recover",
         "kind": "receipt",
-        "code": "232872",
-        "orig": "232872",
-        "wallMs": 190,
-        "appMs": 52.9,
+        "code": "955843",
+        "orig": "955843",
+        "wallMs": 112,
+        "appMs": 45.4,
         "ord": 72,
         "profileDown": false
       },
       {
         "tag": "iter92-mid-recover",
         "kind": "receipt",
-        "code": "561849",
-        "orig": "561849",
-        "wallMs": 231,
-        "appMs": 62.3,
+        "code": "709803",
+        "orig": "709803",
+        "wallMs": 159,
+        "appMs": 67.6,
         "ord": 73,
         "profileDown": false
       },
       {
         "tag": "iter93-late-return",
         "kind": "receipt",
-        "code": "257105",
-        "orig": "257105",
-        "wallMs": 247,
-        "appMs": 126.4,
+        "code": "223853",
+        "orig": "223853",
+        "wallMs": 153,
+        "appMs": 57.3,
         "ord": 74,
         "profileDown": false
       },
       {
         "tag": "iter94-mid-recover",
         "kind": "receipt",
-        "code": "003146",
-        "orig": "003146",
-        "wallMs": 125,
-        "appMs": 47.2,
+        "code": "609602",
+        "orig": "609602",
+        "wallMs": 102,
+        "appMs": 29.4,
         "ord": 75,
         "profileDown": false
       },
       {
         "tag": "iter95-mid-recover",
         "kind": "receipt",
-        "code": "452407",
-        "orig": "452407",
-        "wallMs": 130,
-        "appMs": 39.5,
+        "code": "682262",
+        "orig": "682262",
+        "wallMs": 268,
+        "appMs": 110.9,
         "ord": 76,
         "profileDown": false
       },
       {
         "tag": "iter97-multi-visit1",
         "kind": "receipt",
-        "code": "465997",
-        "orig": "465997",
-        "wallMs": 165,
-        "appMs": 30.5,
+        "code": "313800",
+        "orig": "313800",
+        "wallMs": 135,
+        "appMs": 32,
         "ord": 77,
         "profileDown": false
       },
       {
         "tag": "iter97-multi-visit2",
         "kind": "receipt",
-        "code": "465997",
-        "orig": "465997",
-        "wallMs": 122,
-        "appMs": 50.2,
+        "code": "313800",
+        "orig": "313800",
+        "wallMs": 285,
+        "appMs": 103.1,
         "ord": 78,
         "profileDown": false
       },
       {
         "tag": "iter98-mid-recover",
         "kind": "receipt",
-        "code": "333007",
-        "orig": "333007",
-        "wallMs": 144,
-        "appMs": 73,
+        "code": "486776",
+        "orig": "486776",
+        "wallMs": 128,
+        "appMs": 29.5,
         "ord": 79,
         "profileDown": false
       },
       {
         "tag": "iter100-mid-recover",
         "kind": "receipt",
-        "code": "115373",
-        "orig": "115373",
-        "wallMs": 224,
-        "appMs": 123.8,
+        "code": "001047",
+        "orig": "001047",
+        "wallMs": 172,
+        "appMs": 68.3,
         "ord": 80,
         "profileDown": false
       },
       {
         "tag": "iter101-mid-recover",
         "kind": "receipt",
-        "code": "454531",
-        "orig": "454531",
-        "wallMs": 274,
-        "appMs": 124.1,
+        "code": "749680",
+        "orig": "749680",
+        "wallMs": 250,
+        "appMs": 86.4,
         "ord": 81,
         "profileDown": false
       },
       {
         "tag": "iter103-mid-recover",
         "kind": "receipt",
-        "code": "940139",
-        "orig": "940139",
-        "wallMs": 246,
-        "appMs": 74.5,
+        "code": "289370",
+        "orig": "289370",
+        "wallMs": 125,
+        "appMs": 56.2,
         "ord": 82,
         "profileDown": false
       },
       {
         "tag": "iter104-mid-recover",
         "kind": "receipt",
-        "code": "079365",
-        "orig": "079365",
-        "wallMs": 141,
-        "appMs": 54.4,
+        "code": "167572",
+        "orig": "167572",
+        "wallMs": 226,
+        "appMs": 93.2,
         "ord": 83,
         "profileDown": false
       },
       {
         "tag": "iter106-mid-recover",
         "kind": "receipt",
-        "code": "778089",
-        "orig": "778089",
-        "wallMs": 173,
-        "appMs": 36.7,
+        "code": "881398",
+        "orig": "881398",
+        "wallMs": 160,
+        "appMs": 46,
         "ord": 84,
         "profileDown": false
       },
       {
         "tag": "iter107-mid-recover",
         "kind": "receipt",
-        "code": "973064",
-        "orig": "973064",
-        "wallMs": 151,
-        "appMs": 31.7,
+        "code": "501117",
+        "orig": "501117",
+        "wallMs": 309,
+        "appMs": 122.4,
         "ord": 85,
         "profileDown": false
       },
       {
         "tag": "iter109-mid-recover",
         "kind": "receipt",
-        "code": "594561",
-        "orig": "594561",
-        "wallMs": 200,
-        "appMs": 61.6,
+        "code": "237975",
+        "orig": "237975",
+        "wallMs": 215,
+        "appMs": 54.9,
         "ord": 86,
         "profileDown": false
       },
       {
         "tag": "iter110-mid-recover",
         "kind": "receipt",
-        "code": "438363",
-        "orig": "438363",
-        "wallMs": 124,
-        "appMs": 51.6,
+        "code": "177903",
+        "orig": "177903",
+        "wallMs": 156,
+        "appMs": 27.2,
         "ord": 87,
         "profileDown": false
       },
       {
         "tag": "iter112-mid-recover",
         "kind": "receipt",
-        "code": "509253",
-        "orig": "509253",
-        "wallMs": 188,
-        "appMs": 63.3,
+        "code": "066068",
+        "orig": "066068",
+        "wallMs": 237,
+        "appMs": 106.8,
         "ord": 88,
         "profileDown": false
       },
       {
         "tag": "iter113-mid-recover",
         "kind": "receipt",
-        "code": "575854",
-        "orig": "575854",
-        "wallMs": 130,
-        "appMs": 63.1,
+        "code": "937394",
+        "orig": "937394",
+        "wallMs": 171,
+        "appMs": 34.2,
         "ord": 89,
         "profileDown": false
       },
       {
         "tag": "iter115-mid-recover",
         "kind": "receipt",
-        "code": "860557",
-        "orig": "860557",
-        "wallMs": 136,
-        "appMs": 46.6,
+        "code": "687914",
+        "orig": "687914",
+        "wallMs": 206,
+        "appMs": 50.4,
         "ord": 90,
         "profileDown": false
       },
       {
         "tag": "iter116-mid-recover",
         "kind": "receipt",
-        "code": "488015",
-        "orig": "488015",
-        "wallMs": 119,
-        "appMs": 47.1,
+        "code": "879855",
+        "orig": "879855",
+        "wallMs": 252,
+        "appMs": 87.7,
         "ord": 91,
         "profileDown": false
       },
       {
         "tag": "special-117-pre",
         "kind": "receipt",
-        "code": "351382",
-        "orig": "351382",
-        "wallMs": 189,
-        "appMs": 37.6,
+        "code": "575875",
+        "orig": "575875",
+        "wallMs": 216,
+        "appMs": 90.5,
         "ord": 92,
         "profileDown": false
       },
       {
         "tag": "special-118-pre",
         "kind": "receipt",
-        "code": "288077",
-        "orig": "288077",
-        "wallMs": 190,
-        "appMs": 49.3,
+        "code": "519655",
+        "orig": "519655",
+        "wallMs": 217,
+        "appMs": 44.6,
         "ord": 93,
         "profileDown": false
       },
       {
         "tag": "special-119-pre",
         "kind": "receipt",
-        "code": "069377",
-        "orig": "069377",
-        "wallMs": 203,
-        "appMs": 68.7,
+        "code": "493055",
+        "orig": "493055",
+        "wallMs": 135,
+        "appMs": 51,
         "ord": 94,
         "profileDown": false
       },
       {
         "tag": "PhaseB-P1-receipt-recover",
         "kind": "receipt",
-        "code": "351382",
-        "orig": "351382",
-        "wallMs": 207,
-        "appMs": 39.5,
+        "code": "575875",
+        "orig": "575875",
+        "wallMs": 150,
+        "appMs": 54.3,
         "ord": 95,
         "profileDown": true
       },
       {
         "tag": "PhaseB-p2-recover",
         "kind": "receipt",
-        "code": "288077",
-        "orig": "288077",
-        "wallMs": 301,
-        "appMs": 107.4,
+        "code": "519655",
+        "orig": "519655",
+        "wallMs": 124,
+        "appMs": 21.1,
         "ord": 97,
         "profileDown": true
       },
       {
         "tag": "PhaseB-p3-recover",
         "kind": "receipt",
-        "code": "069377",
-        "orig": "069377",
-        "wallMs": 174,
-        "appMs": 43.3,
+        "code": "493055",
+        "orig": "493055",
+        "wallMs": 191,
+        "appMs": 48.4,
         "ord": 98,
         "profileDown": true
+      },
+      {
+        "tag": "phaseR-cleanup-A-01",
+        "kind": "receipt",
+        "code": "763278",
+        "orig": "763278",
+        "wallMs": 240,
+        "appMs": 52.4,
+        "ord": 99,
+        "profileDown": false
+      },
+      {
+        "tag": "phaseR-cleanup-A-03",
+        "kind": "receipt",
+        "code": "623152",
+        "orig": "623152",
+        "wallMs": 185,
+        "appMs": 32.1,
+        "ord": 100,
+        "profileDown": false
       }
     ],
-    "maxRecoveryWallMs": 381
+    "maxRecoveryWallMs": 506
   },
   "memory": {
     "mem10": {
       "label": "M10-iter10",
-      "at": "2026-12-10T01:35:19.620Z",
+      "at": "2026-12-10T03:22:27.357Z",
       "touchTree": {
         "arrive": {
-          "rssMiB": 486,
+          "rssMiB": 481.3,
           "procs": 6
         },
         "after": {
-          "rssMiB": 464.6,
+          "rssMiB": 462.8,
           "procs": 6
         },
         "afterSamples": [
           {
-            "rssMiB": 465.6,
+            "rssMiB": 463.8,
             "procs": 6
           },
           {
-            "rssMiB": 464.6,
+            "rssMiB": 462.8,
             "procs": 6
           },
           {
-            "rssMiB": 464.6,
+            "rssMiB": 462.8,
             "procs": 6
           },
           {
-            "rssMiB": 464.6,
+            "rssMiB": 462.8,
             "procs": 6
           },
           {
-            "rssMiB": 464.6,
+            "rssMiB": 462.8,
             "procs": 6
           }
         ]
@@ -2378,64 +2398,64 @@
       "touchBreakdown": {
         "arrive": [
           {
-            "pid": 12036,
+            "pid": 6402,
             "role": "renderer",
-            "rssMiB": 173.8
+            "rssMiB": 170.3
           },
           {
-            "pid": 11975,
+            "pid": 6344,
             "role": "browser",
-            "rssMiB": 87.1
+            "rssMiB": 88.1
           },
           {
-            "pid": 11993,
+            "pid": 6362,
             "role": "gpu",
-            "rssMiB": 86.9
+            "rssMiB": 85
           },
           {
-            "pid": 11994,
+            "pid": 6363,
             "role": "utility",
-            "rssMiB": 64.2
+            "rssMiB": 63.9
           },
           {
-            "pid": 11977,
+            "pid": 6347,
             "role": "zygote",
-            "rssMiB": 37.1
+            "rssMiB": 37
           },
           {
-            "pid": 11978,
+            "pid": 6346,
             "role": "zygote",
             "rssMiB": 36.9
           }
         ],
         "after": [
           {
-            "pid": 12036,
+            "pid": 6402,
             "role": "renderer",
-            "rssMiB": 152.2
+            "rssMiB": 152
           },
           {
-            "pid": 11975,
+            "pid": 6344,
             "role": "browser",
-            "rssMiB": 87.1
+            "rssMiB": 88.1
           },
           {
-            "pid": 11993,
+            "pid": 6362,
             "role": "gpu",
-            "rssMiB": 87
+            "rssMiB": 84.8
           },
           {
-            "pid": 11994,
+            "pid": 6363,
             "role": "utility",
-            "rssMiB": 64.4
+            "rssMiB": 63.9
           },
           {
-            "pid": 11977,
+            "pid": 6347,
             "role": "zygote",
-            "rssMiB": 37.1
+            "rssMiB": 37
           },
           {
-            "pid": 11978,
+            "pid": 6346,
             "role": "zygote",
             "rssMiB": 36.9
           }
@@ -2443,63 +2463,63 @@
       },
       "heap": {
         "arrive": {
-          "domNodes": 49,
+          "domNodes": 50,
           "jsHeapUsed": 10000000,
           "jsHeapTotal": 10000000
         },
         "after": {
-          "domNodes": 44,
+          "domNodes": 46,
           "jsHeapUsed": 10000000,
           "jsHeapTotal": 10000000
         }
       },
       "staffTreeAfter": {
-        "rssMiB": 416.8,
+        "rssMiB": 419,
         "procs": 6
       },
       "allChromeRoots": 2,
       "rawRoots": [
         {
-          "pid": 11975,
-          "rssMiB": 88.4
+          "pid": 6344,
+          "rssMiB": 89.2
         },
         {
-          "pid": 12051,
-          "rssMiB": 87.9
+          "pid": 6412,
+          "rssMiB": 86.9
         }
       ]
     },
     "mem120": {
       "label": "M120-iter120",
-      "at": "2026-12-10T01:39:58.944Z",
+      "at": "2026-12-10T03:28:28.468Z",
       "touchTree": {
         "arrive": {
-          "rssMiB": 515.1,
+          "rssMiB": 520.2,
           "procs": 6
         },
         "after": {
-          "rssMiB": 493.3,
+          "rssMiB": 497.7,
           "procs": 6
         },
         "afterSamples": [
           {
-            "rssMiB": 495.3,
+            "rssMiB": 499.6,
             "procs": 6
           },
           {
-            "rssMiB": 495.3,
+            "rssMiB": 498.6,
             "procs": 6
           },
           {
-            "rssMiB": 493.3,
+            "rssMiB": 497.7,
             "procs": 6
           },
           {
-            "rssMiB": 493.7,
+            "rssMiB": 497.7,
             "procs": 6
           },
           {
-            "rssMiB": 493.7,
+            "rssMiB": 497.8,
             "procs": 6
           }
         ]
@@ -2507,64 +2527,64 @@
       "touchBreakdown": {
         "arrive": [
           {
-            "pid": 12036,
+            "pid": 6402,
             "role": "renderer",
-            "rssMiB": 199.1
+            "rssMiB": 200.9
           },
           {
-            "pid": 11975,
-            "role": "browser",
-            "rssMiB": 88.9
-          },
-          {
-            "pid": 11993,
+            "pid": 6362,
             "role": "gpu",
-            "rssMiB": 88
+            "rssMiB": 91.1
           },
           {
-            "pid": 11994,
+            "pid": 6344,
+            "role": "browser",
+            "rssMiB": 89.8
+          },
+          {
+            "pid": 6363,
             "role": "utility",
-            "rssMiB": 65.1
+            "rssMiB": 64.5
           },
           {
-            "pid": 11977,
+            "pid": 6347,
             "role": "zygote",
-            "rssMiB": 37.1
+            "rssMiB": 37
           },
           {
-            "pid": 11978,
+            "pid": 6346,
             "role": "zygote",
             "rssMiB": 36.9
           }
         ],
         "after": [
           {
-            "pid": 12036,
+            "pid": 6402,
             "role": "renderer",
-            "rssMiB": 178.8
+            "rssMiB": 179
           },
           {
-            "pid": 11975,
-            "role": "browser",
-            "rssMiB": 88.7
-          },
-          {
-            "pid": 11993,
+            "pid": 6362,
             "role": "gpu",
-            "rssMiB": 87.1
+            "rssMiB": 90.6
           },
           {
-            "pid": 11994,
+            "pid": 6344,
+            "role": "browser",
+            "rssMiB": 89.8
+          },
+          {
+            "pid": 6363,
             "role": "utility",
-            "rssMiB": 65.1
+            "rssMiB": 64.4
           },
           {
-            "pid": 11977,
+            "pid": 6347,
             "role": "zygote",
-            "rssMiB": 37.1
+            "rssMiB": 37
           },
           {
-            "pid": 11978,
+            "pid": 6346,
             "role": "zygote",
             "rssMiB": 36.9
           }
@@ -2577,28 +2597,28 @@
           "jsHeapTotal": 10000000
         },
         "after": {
-          "domNodes": 44,
+          "domNodes": 46,
           "jsHeapUsed": 10000000,
           "jsHeapTotal": 10000000
         }
       },
       "staffTreeAfter": {
-        "rssMiB": 464.2,
+        "rssMiB": 463.4,
         "procs": 6
       },
       "allChromeRoots": 2,
       "rawRoots": [
         {
-          "pid": 11975,
-          "rssMiB": 89
+          "pid": 6344,
+          "rssMiB": 90.1
         },
         {
-          "pid": 12051,
-          "rssMiB": 88.6
+          "pid": 6412,
+          "rssMiB": 87.6
         }
       ]
     },
-    "growthMiB": 28.7,
+    "growthMiB": 34.9,
     "limitMiB": 35
   },
   "phaseB": {
@@ -2613,10 +2633,220 @@
       "status": 200,
       "name": "林岚"
     },
-    "p1ChannelMs": 274,
-    "p4ApprovalMs": 414,
-    "confirmAllMs": 183,
+    "p1ChannelMs": 890,
+    "p4ApprovalMs": 302,
+    "confirmAllMs": 883,
     "profileRestored": "林岚"
+  },
+  "phaseR": {
+    "evidence": [
+      {
+        "lockerId": "A-01",
+        "ms": 20.3,
+        "at": 1796873326402
+      },
+      {
+        "lockerId": "A-02",
+        "ms": 30.1,
+        "at": 1796873326732
+      },
+      {
+        "lockerId": "A-03",
+        "ms": 16.2,
+        "at": 1796873326954
+      }
+    ],
+    "responses": [
+      {
+        "scope": "same",
+        "lockerId": "A-01",
+        "bytes": 3043,
+        "photos": 4,
+        "ms": 18.3,
+        "at": 1796873326401
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-02",
+        "bytes": 2929,
+        "photos": 4,
+        "ms": 28.7,
+        "at": 1796873326732
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-03",
+        "bytes": 2927,
+        "photos": 4,
+        "ms": 15.2,
+        "at": 1796873326954
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-02",
+        "bytes": 2929,
+        "photos": 4,
+        "ms": 14,
+        "at": 1796873327152
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-02",
+        "bytes": 2929,
+        "photos": 4,
+        "ms": 14.5,
+        "at": 1796873327352
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-03",
+        "bytes": 2927,
+        "photos": 4,
+        "ms": 11.2,
+        "at": 1796873328812
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-03",
+        "bytes": 3759,
+        "photos": 6,
+        "ms": 17.8,
+        "at": 1796873329153
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-03",
+        "bytes": 3759,
+        "photos": 6,
+        "ms": 31.6,
+        "at": 1796873329168
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-03",
+        "bytes": 3864,
+        "photos": 6,
+        "ms": 10.3,
+        "at": 1796873329622
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-03",
+        "bytes": 3864,
+        "photos": 6,
+        "ms": 38.4,
+        "at": 1796873329651
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-01",
+        "bytes": 3043,
+        "photos": 4,
+        "ms": 11.3,
+        "at": 1796873329877
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-01",
+        "bytes": 3148,
+        "photos": 4,
+        "ms": 18.4,
+        "at": 1796873330132
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-01",
+        "bytes": 3148,
+        "photos": 4,
+        "ms": 29.1,
+        "at": 1796873330143
+      },
+      {
+        "scope": "cross",
+        "lockerId": "A-02",
+        "bytes": 2929,
+        "photos": 4,
+        "ms": 11.6,
+        "at": 1796873330465
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-02",
+        "bytes": 3034,
+        "photos": 4,
+        "ms": 11.5,
+        "at": 1796873330708
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-02",
+        "bytes": 3034,
+        "photos": 4,
+        "ms": 20.3,
+        "at": 1796873330718
+      },
+      {
+        "scope": "same",
+        "lockerId": "A-02",
+        "bytes": 3258,
+        "photos": 4,
+        "ms": 9.7,
+        "at": 1796873331267
+      }
+    ],
+    "responseSummary": {
+      "crossCount": 6,
+      "sameCount": 11,
+      "crossBytes": [
+        2929,
+        2927,
+        2929,
+        2927,
+        3043,
+        2929
+      ],
+      "sameBytes": [
+        3043,
+        2929,
+        3759,
+        3759,
+        3864,
+        3864,
+        3148,
+        3148,
+        3034,
+        3034,
+        3258
+      ],
+      "crossMaxMs": 28.7,
+      "sameMaxMs": 38.4,
+      "totalBytes": 54524
+    },
+    "decode": {
+      "decodedPixels": 1920000,
+      "maxDecodedPixels": 1920000,
+      "attr": 1920000
+    },
+    "apiChecks": {
+      "latePhotoReject": {
+        "status": 409,
+        "code": "LATE_PHOTO_NOT_EVIDENCE"
+      }
+    },
+    "scenarios": {
+      "A-01": {
+        "sessionId": "LS-20261210-0122",
+        "receipt": "763278"
+      },
+      "A-02": {
+        "sessionId": "LS-20261210-0123",
+        "receipt": "359476"
+      },
+      "A-03": {
+        "sessionId": "LS-20261210-0124",
+        "receipt": "623152"
+      }
+    }
   },
   "special": {
     "p1": {
@@ -2624,27 +2854,27 @@
       "kind": "receipt",
       "sessionId": "LS-20261210-0117",
       "lockerId": "A-01",
-      "code": "351382",
-      "commandId": "cmd_07c61a0025cb40bf",
-      "preRecoveryMs": 37.6
+      "code": "575875",
+      "commandId": "cmd_5b0ad1b6a83942b9",
+      "preRecoveryMs": 90.5
     },
     "p2": {
       "index": 118,
       "kind": "receipt",
       "sessionId": "LS-20261210-0118",
       "lockerId": "A-02",
-      "code": "288077",
-      "commandId": "cmd_85073ab2af884400",
-      "preRecoveryMs": 49.3
+      "code": "519655",
+      "commandId": "cmd_b21c903d53c7475b",
+      "preRecoveryMs": 44.6
     },
     "p3": {
       "index": 119,
       "kind": "receipt",
       "sessionId": "LS-20261210-0119",
       "lockerId": "A-03",
-      "code": "069377",
-      "commandId": "cmd_cbf3c5f8f5b6492a",
-      "preRecoveryMs": 68.7
+      "code": "493055",
+      "commandId": "cmd_670b371bb30c4046",
+      "preRecoveryMs": 51
     },
     "p4": {
       "index": 120,
@@ -2652,7 +2882,7 @@
       "sessionId": "LS-20261210-0120",
       "lockerId": "A-04",
       "code": null,
-      "commandId": "cmd_bf898c4477c1437c"
+      "commandId": "cmd_911a27e4d6fa4759"
     }
   },
   "recordsCheck": {
@@ -2685,7 +2915,7 @@
       "id": "C01",
       "desc": "启动两处相互独立的 Chromium 实例（不同进程树根 PID）",
       "pass": true,
-      "detail": "{\"touchRootPid\":11975,\"staffRootPid\":12051}"
+      "detail": "{\"touchRootPid\":6344,\"staffRootPid\":6412}"
     },
     {
       "id": "I2-receipt-original",
@@ -2707,7 +2937,7 @@
     },
     {
       "id": "I7-late-receipt-attributed",
-      "desc": "cmd_9f96b7c941064e97",
+      "desc": "cmd_4c3b36eefed542b2",
       "pass": true,
       "detail": ""
     },
@@ -2785,7 +3015,7 @@
     },
     {
       "id": "I23-late-receipt-attributed",
-      "desc": "cmd_1038214daec04674",
+      "desc": "cmd_2f2c0c65763f43cd",
       "pass": true,
       "detail": ""
     },
@@ -2869,7 +3099,7 @@
     },
     {
       "id": "I41-late-receipt-attributed",
-      "desc": "cmd_638dd729f28a455b",
+      "desc": "cmd_450792656dc44ae3",
       "pass": true,
       "detail": ""
     },
@@ -2935,7 +3165,7 @@
     },
     {
       "id": "I58-late-receipt-attributed",
-      "desc": "cmd_8c84471368974570",
+      "desc": "cmd_93ce5675c0e9441a",
       "pass": true,
       "detail": ""
     },
@@ -3013,7 +3243,7 @@
     },
     {
       "id": "I76-late-receipt-attributed",
-      "desc": "cmd_f59a665f3c0c48aa",
+      "desc": "cmd_4f16a30a897e4b49",
       "pass": true,
       "detail": ""
     },
@@ -3091,7 +3321,7 @@
     },
     {
       "id": "I93-late-receipt-attributed",
-      "desc": "cmd_1265f240950345d6",
+      "desc": "cmd_49b59535c84248c3",
       "pass": true,
       "detail": ""
     },
@@ -3195,7 +3425,7 @@
       "id": "C11",
       "desc": "第 120 次后恰好保留 4 笔待设备确认事项",
       "pass": true,
-      "detail": "{\"pending\":4,\"special\":{\"p1\":{\"kind\":\"receipt\",\"commandId\":\"cmd_07c61a0025cb40bf\"},\"p2\":{\"kind\":\"receipt\",\"commandId\":\"cmd_85073ab2af884400\"},\"p3\":{\"kind\":\"receipt\",\"commandId\":\"cmd_cbf3c5f8f5b6492a\"},\"p4\":{\"kind\":\"noreceipt\",\"commandId\":\"cmd_bf898c4477c1437c\"}}}"
+      "detail": "{\"pending\":4,\"special\":{\"p1\":{\"kind\":\"receipt\",\"commandId\":\"cmd_5b0ad1b6a83942b9\"},\"p2\":{\"kind\":\"receipt\",\"commandId\":\"cmd_b21c903d53c7475b\"},\"p3\":{\"kind\":\"receipt\",\"commandId\":\"cmd_670b371bb30c4046\"},\"p4\":{\"kind\":\"noreceipt\",\"commandId\":\"cmd_911a27e4d6fa4759\"}}}"
     },
     {
       "id": "C12a",
@@ -3219,43 +3449,43 @@
       "id": "C13",
       "desc": "恢复有回执的 P1 时准确显示原回执码（≤500ms 可操作）",
       "pass": true,
-      "detail": "{\"code\":\"351382\",\"shown\":\"351382\",\"wallMs\":207,\"appMs\":39.5}"
+      "detail": "{\"code\":\"575875\",\"shown\":\"575875\",\"wallMs\":150,\"appMs\":54.3}"
     },
     {
       "id": "C13b",
-      "desc": "P1 设备确认经通道实时到达触屏",
+      "desc": "P1 设备确认经 WS 通道实时到达触屏（墙钟为负载旁证，非门禁）",
       "pass": true,
-      "detail": "{\"channelMs\":274,\"commandId\":\"cmd_07c61a0025cb40bf\"}"
+      "detail": "{\"channelMs\":890,\"eventType\":\"command.confirmed\",\"commandId\":\"cmd_5b0ad1b6a83942b9\"}"
     },
     {
       "id": "C14",
       "desc": "P4 无回执：待核通过后仍不显示/伪造回执码（待核状态）",
       "pass": true,
-      "detail": "{\"approvalMs\":414,\"codeEls\":0}"
+      "detail": "{\"approvalMs\":302,\"codeEls\":0}"
     },
     {
       "id": "C15",
       "desc": "P4 设备确认后签发的回执与服务端记录一致",
       "pass": true,
-      "detail": "{\"shown\":\"660396\",\"server\":\"660396\"}"
+      "detail": "{\"shown\":\"788163\",\"server\":\"788163\"}"
     },
     {
       "id": "C16-p2",
-      "desc": "资料断开期间 p2 通道确认到达且原回执准确",
+      "desc": "资料断开期间 p2 通道确认到达且原回执准确（应用埋点 ≤500ms）",
       "pass": true,
-      "detail": "{\"code\":\"288077\",\"shown\":\"288077\",\"wallMs\":301}"
+      "detail": "{\"code\":\"519655\",\"shown\":\"519655\",\"appMs\":21.1,\"wallMs\":124}"
     },
     {
       "id": "C16-p3",
-      "desc": "资料断开期间 p3 通道确认到达且原回执准确",
+      "desc": "资料断开期间 p3 通道确认到达且原回执准确（应用埋点 ≤500ms）",
       "pass": true,
-      "detail": "{\"code\":\"069377\",\"shown\":\"069377\",\"wallMs\":174}"
+      "detail": "{\"code\":\"493055\",\"shown\":\"493055\",\"appMs\":48.4,\"wallMs\":191}"
     },
     {
       "id": "C16-channel",
       "desc": "资料查询断开期间设备确认通道持续可用（P2/P3 批量确认）",
       "pass": true,
-      "detail": "{\"confirmAllMs\":183}"
+      "detail": "{\"confirmAllMs\":883}"
     },
     {
       "id": "C12d",
@@ -3267,7 +3497,7 @@
       "id": "C21",
       "desc": "120 笔班次办理全部结束、无活动办理、无待确认指令、前台工位租约全部释放",
       "pass": true,
-      "detail": "{\"lockers\":36,\"sessions\":120,\"completed\":120,\"active\":0,\"commands\":644,\"pendingCommands\":0,\"confirmedCommands\":644,\"rejectedCommands\":0,\"receipts\":120,\"ledgerRows\":412,\"verificationRequests\":5,\"pendingVerifications\":0,\"eventLogRows\":644,\"deskBound\":0}"
+      "detail": "{\"lockers\":36,\"sessions\":120,\"completed\":120,\"active\":0,\"commands\":644,\"pendingCommands\":0,\"confirmedCommands\":644,\"rejectedCommands\":0,\"receipts\":120,\"ledgerRows\":412,\"verificationRequests\":5,\"pendingVerifications\":0,\"eventLogRows\":644,\"deskBound\":0,\"weightReadings\":202,\"photoCaptures\":804,\"latePhotos\":0,\"reviews\":201,\"openReviews\":0,\"itemsConfirmed\":0,\"emptyConfirmed\":201,\"heldLockers\":0,\"pickups\":0,\"decodedPixelLimit\":2400000}"
     },
     {
       "id": "C19",
@@ -3285,7 +3515,7 @@
       "id": "C17b",
       "desc": "重复设备确认幂等（idempotent），原回执码不变",
       "pass": true,
-      "detail": "{\"outcome\":\"idempotent\",\"code\":\"097304\"}"
+      "detail": "{\"outcome\":\"idempotent\",\"code\":\"461703\"}"
     },
     {
       "id": "C18",
@@ -3297,43 +3527,151 @@
       "id": "C20",
       "desc": "全量一致性核对无不变量错误（含守卫探针收尾后）",
       "pass": true,
-      "detail": "{\"errors\":[],\"counts\":{\"lockers\":36,\"sessions\":121,\"completed\":121,\"active\":0,\"commands\":649,\"pendingCommands\":0,\"confirmedCommands\":648,\"rejectedCommands\":1,\"receipts\":121,\"ledgerRows\":414,\"verificationRequests\":5,\"pendingVerifications\":0,\"eventLogRows\":651,\"deskBound\":0}}"
+      "detail": "{\"errors\":[],\"counts\":{\"lockers\":36,\"sessions\":121,\"completed\":121,\"active\":0,\"commands\":649,\"pendingCommands\":0,\"confirmedCommands\":648,\"rejectedCommands\":1,\"receipts\":121,\"ledgerRows\":414,\"verificationRequests\":5,\"pendingVerifications\":0,\"eventLogRows\":651,\"deskBound\":0,\"weightReadings\":203,\"photoCaptures\":808,\"latePhotos\":0,\"reviews\":202,\"openReviews\":0,\"itemsConfirmed\":0,\"emptyConfirmed\":202,\"heldLockers\":0,\"pickups\":0,\"decodedPixelLimit\":2400000}}"
+    },
+    {
+      "id": "R01",
+      "desc": "复核概览列出三格合成场景且均有待复核工单",
+      "pass": true,
+      "detail": "[{\"id\":\"A-01\",\"ticket\":\"open\",\"hold\":\"false\"},{\"id\":\"A-02\",\"ticket\":\"open\",\"hold\":\"false\"},{\"id\":\"A-03\",\"ticket\":\"open\",\"hold\":\"false\"}]"
+    },
+    {
+      "id": "R02-A-01",
+      "desc": "换格到 A-01 后 1.2s 内出现首份可核证据",
+      "pass": true,
+      "detail": "{\"lockerId\":\"A-01\",\"ms\":20.3,\"at\":1796873326402}"
+    },
+    {
+      "id": "R02-A-02",
+      "desc": "换格到 A-02 后 1.2s 内出现首份可核证据",
+      "pass": true,
+      "detail": "{\"lockerId\":\"A-02\",\"ms\":30.1,\"at\":1796873326732}"
+    },
+    {
+      "id": "R02-A-03",
+      "desc": "换格到 A-03 后 1.2s 内出现首份可核证据",
+      "pass": true,
+      "detail": "{\"lockerId\":\"A-03\",\"ms\":16.2,\"at\":1796873326954}"
+    },
+    {
+      "id": "R03",
+      "desc": "薄件格前左角与后右角可见图内容不同（薄件前左角易漏看），hidden 层两角均独立成图",
+      "pass": true,
+      "detail": "{\"frontVisible\":\"5343358cbb333fb4c4ee0d106d52c808f5c21f8e1cf08f77ebd94224c6ddb899\",\"backVisible\":\"3438e420484e978a1a85a135cb6ac0eb8da20a0654f08c7c3ae73dbddc347172\",\"frontHidden\":\"1c79c1bec034dc118ba7104c9dd439b14e028ee42b04bab4ee2007acb13866dd\",\"backHidden\":\"1388791aa712d5c46d2d545008431aee337e62b167a29787b6561d17fa356d88\",\"pixels\":1920000}"
+    },
+    {
+      "id": "R04",
+      "desc": "单窗已解码高清图最多 240 万像素（hidden 传感层计入，单窗同时仅一张）",
+      "pass": true,
+      "detail": "{\"decodedPixels\":1920000,\"maxDecodedPixels\":1920000,\"attr\":1920000}"
+    },
+    {
+      "id": "R04b",
+      "desc": "离开详情页后单窗解码像素释放归零",
+      "pass": true,
+      "detail": "{\"decodeAfterBack\":0}"
+    },
+    {
+      "id": "R05",
+      "desc": "A-03 晚到旧照片（开门门况）到达后提示前后门况不同且被隔离",
+      "pass": true,
+      "detail": "⚠️ 检测到晚到旧照片与当前关门门况不一致（旧照片为开门状态）：旧照片仅作留档，不能替代本次关门证据。"
+    },
+    {
+      "id": "R05b",
+      "desc": "晚到旧照片在单窗查看时带明确警示标记",
+      "pass": true,
+      "detail": "{\"lateImgMarked\":\"true\"}"
+    },
+    {
+      "id": "R06",
+      "desc": "晚到旧照片作为证据提交被服务端拒绝（LATE_PHOTO_NOT_EVIDENCE）",
+      "pass": true,
+      "detail": "{\"status\":409,\"code\":\"LATE_PHOTO_NOT_EVIDENCE\"}"
+    },
+    {
+      "id": "R07",
+      "desc": "未逐张核对两角 × 两层 4 张当前证据前不能下复核结论",
+      "pass": true,
+      "detail": "{\"ticketStillOpen\":\"open\"}"
+    },
+    {
+      "id": "R08",
+      "desc": "A-03 确认留物后柜格保持 occupied 并加 review hold",
+      "pass": true,
+      "detail": "{\"hold\":true,\"status\":\"occupied\"}"
+    },
+    {
+      "id": "R09",
+      "desc": "实际放行状态、两角图（4 张）与关门荷重记录一一对应（同指令、门况关闭、像素合规）",
+      "pass": true,
+      "detail": "[{\"locker\":\"A-01\",\"weightCmd\":\"cmd_a0928cfd2a5d46fd\",\"closeCmd\":\"cmd_a0928cfd2a5d46fd\",\"photoCmds\":[\"cmd_a0928cfd2a5d46fd\"],\"photoAngles\":[\"back_right/hidden\",\"back_right/visible\",\"front_left/hidden\",\"front_left/visible\"],\"allClosed\":true,\"allWithinPixels\":true,\"hold\":true},{\"locker\":\"A-02\",\"weightCmd\":\"cmd_af9d6ca30d654fad\",\"closeCmd\":\"cmd_af9d6ca30d654fad\",\"photoCmds\":[\"cmd_af9d6ca30d654fad\"],\"photoAngles\":[\"back_right/hidden\",\"back_right/visible\",\"front_left/hidden\",\"front_left/visible\"],\"allClosed\":true,\"allWithinPixels\":true,\"hold\":true},{\"locker\":\"A-03\",\"weightCmd\":\"cmd_990bb54b57d446c3\",\"closeCmd\":\"cmd_990bb54b57d446c3\",\"photoCmds\":[\"cmd_990bb54b57d446c3\"],\"photoAngles\":[\"back_right/hidden\",\"back_right/visible\",\"front_left/hidden\",\"front_left/visible\"],\"allClosed\":true,\"allWithinPixels\":true,\"hold\":true}]"
+    },
+    {
+      "id": "R10",
+      "desc": "确认留物后下一位不能选该格（触屏禁选 + 服务端 LOCKER_REVIEW_HOLD 409）",
+      "pass": true,
+      "detail": "{\"holdDisabled\":true,\"holdAttr\":\"true\",\"api\":{\"code\":\"LOCKER_REVIEW_HOLD\",\"message\":\"柜格 A-02 已复核确认留物，等待原顾客补取，暂不可选\"}}"
+    },
+    {
+      "id": "R11",
+      "desc": "未结案顾客凭原回执回原格补取成功（格口与原回执一致）",
+      "pass": true,
+      "detail": "{\"pickupLocker\":\"A-02\",\"pickupReceipt\":\"359476\"}"
+    },
+    {
+      "id": "R11b",
+      "desc": "补取后取空释放：A-02 解除 hold、恢复 free",
+      "pass": true,
+      "detail": "{\"id\":\"A-02\",\"zone\":\"A\",\"size\":\"S\",\"status\":\"free\",\"doorState\":\"closed\",\"lockState\":\"locked\",\"itemCount\":0,\"currentSessionId\":null,\"reviewHold\":false,\"version\":15,\"updatedAt\":\"2026-12-10T03:28:53.683Z\"}"
+    },
+    {
+      "id": "R12",
+      "desc": "记录跨格与同格回看的响应量（字节数/耗时/照片数），跨格 ≥3 次、同格 ≥1 次且均为有效响应",
+      "pass": true,
+      "detail": "{\"crossCount\":6,\"sameCount\":11,\"crossBytes\":[2929,2927,2929,2927,3043,2929],\"sameBytes\":[3043,2929,3759,3759,3864,3864,3148,3148,3034,3034,3258],\"crossMaxMs\":28.7,\"sameMaxMs\":38.4,\"totalBytes\":54524}"
+    },
+    {
+      "id": "R13",
+      "desc": "Phase R 收尾后全量一致性核对 0 错误（含复核/补取不变量）",
+      "pass": true,
+      "detail": "{\"errors\":[],\"reviewCounts\":{\"lockers\":36,\"sessions\":124,\"completed\":124,\"active\":0,\"commands\":661,\"pendingCommands\":0,\"confirmedCommands\":660,\"rejectedCommands\":1,\"receipts\":124,\"ledgerRows\":422,\"verificationRequests\":5,\"pendingVerifications\":0,\"eventLogRows\":663,\"deskBound\":0,\"weightReadings\":206,\"photoCaptures\":822,\"latePhotos\":2,\"reviews\":205,\"openReviews\":0,\"itemsConfirmed\":0,\"emptyConfirmed\":205,\"heldLockers\":0,\"pickups\":1,\"decodedPixelLimit\":2400000}}"
     },
     {
       "id": "C06",
       "desc": "最后 20 次办理至少 19 次界面反馈 ≤140ms（应用内 click→绘制埋点）",
       "pass": true,
-      "detail": "{\"pass140\":20,\"last20\":[{\"n\":541,\"iter\":101,\"action\":\"deposit-primary\",\"ms\":7.2},{\"n\":547,\"iter\":102,\"action\":\"deposit-primary\",\"ms\":7},{\"n\":551,\"iter\":103,\"action\":\"deposit-primary\",\"ms\":12.8},{\"n\":557,\"iter\":104,\"action\":\"deposit-primary\",\"ms\":7.3},{\"n\":563,\"iter\":105,\"action\":\"deposit-primary\",\"ms\":8.9},{\"n\":567,\"iter\":106,\"action\":\"deposit-primary\",\"ms\":31.9},{\"n\":573,\"iter\":107,\"action\":\"deposit-primary\",\"ms\":8},{\"n\":579,\"iter\":108,\"action\":\"deposit-primary\",\"ms\":4.9},{\"n\":583,\"iter\":109,\"action\":\"deposit-primary\",\"ms\":9},{\"n\":589,\"iter\":110,\"action\":\"deposit-primary\",\"ms\":8.5},{\"n\":595,\"iter\":111,\"action\":\"deposit-primary\",\"ms\":5.1},{\"n\":599,\"iter\":112,\"action\":\"deposit-primary\",\"ms\":4.5},{\"n\":605,\"iter\":113,\"action\":\"deposit-primary\",\"ms\":4.9},{\"n\":611,\"iter\":114,\"action\":\"deposit-primary\",\"ms\":6.5},{\"n\":615,\"iter\":115,\"action\":\"deposit-primary\",\"ms\":12.1},{\"n\":621,\"iter\":116,\"action\":\"deposit-primary\",\"ms\":9.1},{\"n\":627,\"iter\":117,\"action\":\"deposit-primary\",\"ms\":10.7},{\"n\":631,\"iter\":118,\"action\":\"deposit-primary\",\"ms\":12.1},{\"n\":635,\"iter\":119,\"action\":\"deposit-primary\",\"ms\":4.5},{\"n\":639,\"iter\":120,\"action\":\"deposit-primary\",\"ms\":5.3}],\"maxMs\":31.9}"
+      "detail": "{\"pass140\":20,\"last20\":[{\"n\":541,\"iter\":101,\"action\":\"deposit-primary\",\"ms\":7.8},{\"n\":547,\"iter\":102,\"action\":\"deposit-primary\",\"ms\":8.1},{\"n\":551,\"iter\":103,\"action\":\"deposit-primary\",\"ms\":8.4},{\"n\":557,\"iter\":104,\"action\":\"deposit-primary\",\"ms\":8.3},{\"n\":563,\"iter\":105,\"action\":\"deposit-primary\",\"ms\":15.3},{\"n\":567,\"iter\":106,\"action\":\"deposit-primary\",\"ms\":15.4},{\"n\":573,\"iter\":107,\"action\":\"deposit-primary\",\"ms\":40.7},{\"n\":579,\"iter\":108,\"action\":\"deposit-primary\",\"ms\":13.2},{\"n\":583,\"iter\":109,\"action\":\"deposit-primary\",\"ms\":17.2},{\"n\":589,\"iter\":110,\"action\":\"deposit-primary\",\"ms\":6.7},{\"n\":595,\"iter\":111,\"action\":\"deposit-primary\",\"ms\":8.4},{\"n\":599,\"iter\":112,\"action\":\"deposit-primary\",\"ms\":8.2},{\"n\":605,\"iter\":113,\"action\":\"deposit-primary\",\"ms\":8.7},{\"n\":611,\"iter\":114,\"action\":\"deposit-primary\",\"ms\":12},{\"n\":615,\"iter\":115,\"action\":\"deposit-primary\",\"ms\":9.3},{\"n\":621,\"iter\":116,\"action\":\"deposit-primary\",\"ms\":6.5},{\"n\":627,\"iter\":117,\"action\":\"deposit-primary\",\"ms\":7.9},{\"n\":631,\"iter\":118,\"action\":\"deposit-primary\",\"ms\":8.1},{\"n\":635,\"iter\":119,\"action\":\"deposit-primary\",\"ms\":7.8},{\"n\":639,\"iter\":120,\"action\":\"deposit-primary\",\"ms\":4.3}],\"maxMs\":40.7}"
     },
     {
       "id": "C06b",
       "desc": "Playwright 端到端点击→进入办理页墙钟旁证（非题目门禁；C06 页面埋点 20/20 ≤140ms）",
       "pass": true,
-      "detail": "{\"driverPass140\":16,\"driverPass200\":18,\"driverLast20\":[127,157,109,122,145,296,97,99,131,119,107,208,98,124,108,134,107,85,109,128]}"
+      "detail": "{\"driverPass140\":11,\"driverPass200\":17,\"driverLast20\":[141,125,140,109,107,139,257,165,201,130,163,139,125,110,136,127,166,162,176,366]}"
     },
     {
       "id": "C08",
-      "desc": "所有“请求找回未结束办理→可继续操作”页面内延迟 ≤500ms（墙钟旁证最大 381ms）",
+      "desc": "所有“请求找回未结束办理→可继续操作”页面内延迟 ≤500ms（墙钟旁证最大 506ms）",
       "pass": true,
-      "detail": "{\"count\":93,\"maxWallMs\":381,\"maxAppMs\":192.8,\"overApp\":[],\"overWall\":[]}"
+      "detail": "{\"count\":95,\"maxWallMs\":506,\"maxAppMs\":315.5,\"overApp\":[],\"overWall\":[{\"tag\":\"iter76-late-return\",\"kind\":\"receipt\",\"code\":\"970964\",\"orig\":\"970964\",\"wallMs\":506,\"appMs\":183.5,\"ord\":60,\"profileDown\":false}]}"
     },
     {
       "id": "C09",
       "desc": "记录了首次恢复等待",
       "pass": true,
-      "detail": "{\"firstApp\":{\"ord\":1,\"kind\":\"receipt\",\"hasReceipt\":true,\"profileDown\":false,\"ms\":35.7,\"at\":1796866489580},\"firstLog\":{\"tag\":\"iter2-mid-recover\",\"kind\":\"receipt\",\"code\":\"504352\",\"orig\":\"504352\",\"wallMs\":158,\"appMs\":35.7,\"ord\":1,\"profileDown\":false}}"
+      "detail": "{\"firstApp\":{\"ord\":1,\"kind\":\"receipt\",\"hasReceipt\":true,\"profileDown\":false,\"ms\":80.2,\"at\":1796872908740},\"firstLog\":{\"tag\":\"iter2-mid-recover\",\"kind\":\"receipt\",\"code\":\"070233\",\"orig\":\"070233\",\"wallMs\":179,\"appMs\":80.2,\"ord\":1,\"profileDown\":false}}"
     },
     {
       "id": "C10",
       "desc": "记录了多次回来续办的等待（8 个多次回访旅程 × 2 次找回）",
       "pass": true,
-      "detail": "{\"multiRecoveryCount\":16,\"sample\":[{\"tag\":\"iter5-multi-visit1\",\"kind\":\"receipt\",\"code\":\"143191\",\"orig\":\"143191\",\"wallMs\":148,\"appMs\":47.1,\"ord\":3,\"profileDown\":false},{\"tag\":\"iter5-multi-visit2\",\"kind\":\"receipt\",\"code\":\"143191\",\"orig\":\"143191\",\"wallMs\":273,\"appMs\":89.5,\"ord\":4,\"profileDown\":false},{\"tag\":\"iter14-multi-visit1\",\"kind\":\"receipt\",\"code\":\"949402\",\"orig\":\"949402\",\"wallMs\":223,\"appMs\":90.4,\"ord\":11,\"profileDown\":false},{\"tag\":\"iter14-multi-visit2\",\"kind\":\"receipt\",\"code\":\"949402\",\"orig\":\"949402\",\"wallMs\":295,\"appMs\":138.5,\"ord\":12,\"profileDown\":false}]}"
+      "detail": "{\"multiRecoveryCount\":16,\"sample\":[{\"tag\":\"iter5-multi-visit1\",\"kind\":\"receipt\",\"code\":\"092779\",\"orig\":\"092779\",\"wallMs\":134,\"appMs\":35.9,\"ord\":3,\"profileDown\":false},{\"tag\":\"iter5-multi-visit2\",\"kind\":\"receipt\",\"code\":\"092779\",\"orig\":\"092779\",\"wallMs\":481,\"appMs\":315.5,\"ord\":4,\"profileDown\":false},{\"tag\":\"iter14-multi-visit1\",\"kind\":\"receipt\",\"code\":\"532828\",\"orig\":\"532828\",\"wallMs\":267,\"appMs\":121.4,\"ord\":11,\"profileDown\":false},{\"tag\":\"iter14-multi-visit2\",\"kind\":\"receipt\",\"code\":\"532828\",\"orig\":\"532828\",\"wallMs\":411,\"appMs\":259.7,\"ord\":12,\"profileDown\":false}]}"
     },
     {
       "id": "C05",
       "desc": "第 10 次与第 120 次停在同一待客页静置 5 秒；前台 Chromium 进程树 RSS 增长 ≤35 MiB",
       "pass": true,
-      "detail": "{\"mem10After\":{\"rssMiB\":464.6,\"procs\":6},\"mem120After\":{\"rssMiB\":493.3,\"procs\":6},\"growthMiB\":28.7}"
+      "detail": "{\"mem10After\":{\"rssMiB\":462.8,\"procs\":6},\"mem120After\":{\"rssMiB\":497.7,\"procs\":6},\"growthMiB\":34.9}"
     },
     {
       "id": "C22",
@@ -3345,7 +3683,7 @@
       "id": "C02",
       "desc": "两处独立 Chromium 实例连续办理 120 次",
       "pass": true,
-      "detail": "{\"iterations\":120,\"elapsedSec\":313,\"iterErrors\":0}"
+      "detail": "{\"iterations\":120,\"elapsedSec\":405,\"iterErrors\":0}"
     }
   ]
 }

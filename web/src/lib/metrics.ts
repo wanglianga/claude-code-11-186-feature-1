@@ -34,6 +34,15 @@ interface RecoveryMark {
 const FEEDBACK_CAP = 1200;
 const RECOVERY_CAP = 400;
 const EVENT_CAP = 300;
+const REVIEW_CAP = 300;
+
+// 单窗同时解码高清图的硬上限（含 hidden 传感层）
+export const DECODED_PIXEL_LIMIT = 2_400_000;
+
+export interface ReviewEvidenceRec { lockerId: string; ms: number; at: number }
+export interface ReviewResponseRec {
+  scope: 'cross' | 'same'; lockerId: string; bytes: number; photos: number; ms: number; at: number;
+}
 
 class LuggageMetrics {
   feedback: FeedbackRec[] = [];
@@ -43,6 +52,12 @@ class LuggageMetrics {
   lastJourney: { sessionId: string; lockerId: string; touchId: string; at: number } | null = null;
   iter = 0;
   profileDown = false;
+  // 柜格复核
+  reviewEvidence: ReviewEvidenceRec[] = [];
+  reviewResponses: ReviewResponseRec[] = [];
+  private evidenceT0: number | null = null;
+  private decoded = new Map<string, number>(); // 单窗在解码图片 id -> 像素
+  private maxDecodedPixels = 0;
   private fbSeq = 0;
   private recSeq = 0;
   private recoveryMark: RecoveryMark | null = null;
@@ -111,6 +126,39 @@ class LuggageMetrics {
     }
   }
 
+  // ---------- 柜格复核 ----------
+  // 换格起点：记录“首份可核证据到达”计时
+  startEvidence(): void {
+    this.evidenceT0 = performance.now();
+  }
+  consumeEvidence(lockerId: string): number | null {
+    if (this.evidenceT0 == null) return null;
+    const ms = Math.round((performance.now() - this.evidenceT0) * 100) / 100;
+    this.evidenceT0 = null;
+    this.reviewEvidence.push({ lockerId, ms, at: Date.now() });
+    if (this.reviewEvidence.length > REVIEW_CAP) this.reviewEvidence.splice(0, this.reviewEvidence.length - REVIEW_CAP);
+    return ms;
+  }
+  recordResponse(rec: ReviewResponseRec): void {
+    this.reviewResponses.push(rec);
+    if (this.reviewResponses.length > REVIEW_CAP) this.reviewResponses.splice(0, this.reviewResponses.length - REVIEW_CAP);
+  }
+  // 单窗解码像素记账：图片挂载/卸载时调用，hidden 层同样计入；返回当前在解码总量
+  trackDecode(id: string, pixels: number, active: boolean): { total: number; withinLimit: boolean } {
+    if (active) this.decoded.set(id, pixels); else this.decoded.delete(id);
+    let total = 0;
+    for (const v of this.decoded.values()) total += v;
+    this.maxDecodedPixels = Math.max(this.maxDecodedPixels, total);
+    return { total, withinLimit: total <= DECODED_PIXEL_LIMIT };
+  }
+  get decodedPixels(): number {
+    let total = 0;
+    for (const v of this.decoded.values()) total += v;
+    return total;
+  }
+  get maxDecoded(): number { return this.maxDecodedPixels; }
+  clearDecodes(): void { this.decoded.clear(); }
+
   snapshot() {
     return {
       feedback: this.feedback,
@@ -120,6 +168,11 @@ class LuggageMetrics {
       lastJourney: this.lastJourney,
       iter: this.iter,
       profileDown: this.profileDown,
+      reviewEvidence: this.reviewEvidence,
+      reviewResponses: this.reviewResponses,
+      decodedPixels: this.decodedPixels,
+      maxDecodedPixels: this.maxDecodedPixels,
+      decodedPixelLimit: DECODED_PIXEL_LIMIT,
     };
   }
 }

@@ -8,7 +8,7 @@ import { toast, Spinner } from '../components/kit';
 type Step = 'setup' | 'opening' | 'locking' | 'done';
 interface Line { name: string; qty: number }
 
-const ITEM_CHIPS = ['背包', '行李箱', '手提袋', '外套', '电脑包', '购物袋'];
+const ITEM_CHIPS = ['背包', '行李箱', '手提袋', '外套', '电脑包', '购物袋', '文件袋'];
 
 export default function DepositFlow() {
   const [lockers, setLockers] = useState<Locker[]>([]);
@@ -164,14 +164,15 @@ export default function DepositFlow() {
                   data-testid="locker-cell"
                   data-locker-id={l.id}
                   data-status={l.status}
+                  data-hold={l.reviewHold ? 'true' : 'false'}
                   data-selected={selectedId === l.id}
-                  disabled={l.status !== 'free'}
+                  disabled={l.status !== 'free' || !!l.reviewHold}
                   onClick={() => setSelectedId(l.id)}
                   aria-label={`柜格 ${l.id} ${l.size} ${l.status === 'free' ? '空闲' : '占用'}`}
                 >
                   <span className="lc-id">{l.id}</span>
                   <span className="lc-size">{l.size} 号</span>
-                  <span className="lc-state">{l.status === 'free' ? (selectedId === l.id ? '已选择' : '空闲') : l.status === 'occupied' ? '占用' : '维护'}</span>
+                  <span className="lc-state">{l.reviewHold ? '复核留物·禁选' : l.status === 'free' ? (selectedId === l.id ? '已选择' : '空闲') : l.status === 'occupied' ? '占用' : '维护'}</span>
                 </button>
               ))}
             </div>
